@@ -18,6 +18,10 @@ public class Samochod {
         this.silnik.zatrzymaj();
         this.skrzynia.biegJalowy();
     }
+    public double getPredkosc(){
+        double A=70;
+        return A*silnik.getObroty()*skrzynia.getPrzelozenie();
+    }
 }
 
 

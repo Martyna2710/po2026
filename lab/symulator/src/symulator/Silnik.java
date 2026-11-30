@@ -17,4 +17,7 @@ public class Silnik {
     public void zatrzymaj(){
         this.obroty=0;
     }
+    public int getObroty(){
+        return this.obroty;
+    }
 }

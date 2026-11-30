@@ -26,4 +26,7 @@ public class SkrzyniaBiegow {
             this.aktualnyBieg=0;
         }
     }
+    public int getPrzelozenie(){
+        return this.aktualnyBieg;
+    }
 }
