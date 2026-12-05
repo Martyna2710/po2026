@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+skinparam monochrome false
+skinparam packageStyle rectangle
+
+actor "Pszczelarz" as Pszczelarz
+
+rectangle "Symulacja Pasieki" {
+    usecase "Sprawdzanie stanu ula" as UC_Sprawdz
+    usecase "Zapobieganie rojeniu" as UC_Rojenie
+    usecase "Dokarmianie ula" as UC_Dokarmiaj
+    usecase "Wczytanie tabeli pogodowej" as UC_Wczytaj
+    usecase "Aktualizacja warunków\npogodowych" as UC_Pogoda
+    usecase "Symulacja dnia w pasiece" as UC_Symuluj
+}
+
+actor "Zegar" as Zegar
+actor "Plik z danymi\npogodowymi" as Plik
+
+Pszczelarz -- UC_Sprawdz
+Pszczelarz -- UC_Wczytaj
+
+UC_Symuluj -- Zegar
+UC_Wczytaj --- Plik
+
+UC_Pogoda <.. UC_Symuluj : <<include>>
+
+UC_Sprawdz <.. UC_Rojenie : <<extend>>
+UC_Sprawdz <.. UC_Dokarmiaj : <<extend>>
+@enduml
