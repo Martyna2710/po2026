@@ -1,8 +1,8 @@
 package symulator;
 
 public class Pozycja {
-    double x;
-    double y;
+    private double x;
+    private double y;
 
     public Pozycja() {
         this.x = 0.0;
@@ -12,6 +12,14 @@ public class Pozycja {
     public Pozycja(double x, double y) {
         this.x = x;
         this.y = y;
+    }
+
+    public double getX() {
+        return this.x;
+    }
+
+    public double getY() {
+        return this.y;
     }
 
     public void aktualizujPozycje(double deltaX, double deltaY) {
@@ -24,17 +32,17 @@ public class Pozycja {
         return String.format(pozycja, this.x, this.y);
     }
 
-    public void przemiesc(double dt, double V, Pozycja cel) {
-        double dX = cel.x - this.x;
-        double dY = cel.y - this.y;
-        double odleglosc = Math.sqrt(dX * dX + dY * dY);
-        double jedenKrok = V * dt;
+    public void przemiesc(double dt, double predkosc, Pozycja cel) {
+        double dx = cel.x - this.x;
+        double dy = cel.y - this.y;
+        double odleglosc = Math.sqrt(dx * dx + dy * dy);
+        double jedenKrok = predkosc * dt;
         if (jedenKrok >= odleglosc) {
             this.x = cel.x;
             this.y = cel.y;
         } else {
-            double deltaX = (dX / odleglosc) * jedenKrok;
-            double deltaY = (dY / odleglosc) * jedenKrok;
+            double deltaX = (dx / odleglosc) * jedenKrok;
+            double deltaY = (dy / odleglosc) * jedenKrok;
             aktualizujPozycje(deltaX, deltaY);
         }
     }

@@ -4,7 +4,7 @@ public class Samochod {
     Silnik silnik;
     SkrzyniaBiegow skrzynia;
     public Samochod(){
-        this.silnik=new Silnik(500, 600);
+        this.silnik = new Silnik(6000, 0);
         this.skrzynia=new SkrzyniaBiegow();
     }
     public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia){
@@ -18,9 +18,9 @@ public class Samochod {
         this.silnik.zatrzymaj();
         this.skrzynia.biegJalowy();
     }
-    public double getPredkosc(){
-        double A=70;
-        return A*silnik.getObroty()*skrzynia.getPrzelozenie();
+    public double getPredkosc() {
+        double wspolczynnik = 70;
+        return wspolczynnik * silnik.getObroty() * skrzynia.getPrzelozenie();
     }
 }
 
