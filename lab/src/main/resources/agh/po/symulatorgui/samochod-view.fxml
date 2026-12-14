@@ -5,9 +5,9 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane prefWidth="900" prefHeight="720"
-            xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            style="-fx-base: #ffd1e8; -fx-control-inner-background: #fff5fa; -fx-focus-color: #ff4fa3;">
+            fx:controller="agh.po.symulatorgui.SamochodController"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
 
     <!-- GÓRA: cukierkowy róż -->
     <top>
@@ -42,8 +42,8 @@
                         <TextField fx:id="statusTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
                     </GridPane>
                     <HBox spacing="8">
-                        <Button fx:id="startButton" text="Włącz" style="-fx-base: #ff2e93; -fx-text-fill: white;"/>
-                        <Button fx:id="stopButton" text="Wyłącz" style="-fx-base: #ff85c0;"/>
+                        <Button fx:id="startButton" text="Włącz" onAction="#onStartButton" style="-fx-base: #ff2e93; -fx-text-fill: white;"/>
+                        <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton" style="-fx-base: #ff85c0;"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -55,8 +55,8 @@
                         <TextField fx:id="rpmTextField" editable="false"/>
                     </HBox>
                     <HBox spacing="8">
-                        <Button fx:id="addGasButton" text="Dodaj gazu" style="-fx-base: #e60073; -fx-text-fill: white;"/>
-                        <Button fx:id="reduceGasButton" text="Ujmij gazu" style="-fx-base: #ff80b3;"/>
+                        <Button fx:id="addGasButton" text="Dodaj gazu" onAction="#onAddGasButton" style="-fx-base: #e60073; -fx-text-fill: white;"/>
+                        <Button fx:id="reduceGasButton" text="Ujmij gazu" onAction="#onReduceGasButton" style="-fx-base: #ff80b3;"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -68,8 +68,8 @@
                         <TextField fx:id="gearTextField" editable="false"/>
                     </HBox>
                     <HBox spacing="8">
-                        <Button fx:id="gearUpButton" text="Bieg w górę" style="-fx-base: #d946ef; -fx-text-fill: white;"/>
-                        <Button fx:id="gearDownButton" text="Bieg w dół" style="-fx-base: #f094e8;"/>
+                        <Button fx:id="gearUpButton" text="Bieg w górę" onAction="#onGearUpButton" style="-fx-base: #d946ef; -fx-text-fill: white;"/>
+                        <Button fx:id="gearDownButton" text="Bieg w dół" onAction="#onGearDownButton" style="-fx-base: #f094e8;"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -81,8 +81,8 @@
                         <TextField fx:id="clutchStateTextField" editable="false"/>
                     </HBox>
                     <HBox spacing="8">
-                        <Button fx:id="pressClutchButton" text="Wciśnij" style="-fx-base: #ff4d79; -fx-text-fill: white;"/>
-                        <Button fx:id="releaseClutchButton" text="Zwolnij" style="-fx-base: #ff99b3;"/>
+                        <Button fx:id="pressClutchButton" text="Wciśnij" onAction="#onPressClutchButton" style="-fx-base: #ff4d79; -fx-text-fill: white;"/>
+                        <Button fx:id="releaseClutchButton" text="Zwolnij" onAction="#onReleaseClutchButton" style="-fx-base: #ff99b3;"/>
                     </HBox>
                 </VBox>
             </TitledPane>
@@ -118,5 +118,4 @@
             </ImageView>
         </Pane>
     </center>
-
 </BorderPane>

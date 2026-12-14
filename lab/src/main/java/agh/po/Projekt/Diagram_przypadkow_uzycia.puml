@@ -16,14 +16,11 @@ rectangle "Symulacja Pasieki" {
 }
 
 actor "Zegar" as Zegar
-actor "Plik z danymi\npogodowymi" as Plik
 
 Pszczelarz -- UC_Sprawdz
 Pszczelarz -- UC_Wczytaj
 
 UC_Symuluj -- Zegar
-UC_Wczytaj --- Plik
-
 UC_Pogoda <.. UC_Symuluj : <<include>>
 
 UC_Sprawdz <.. UC_Rojenie : <<extend>>
