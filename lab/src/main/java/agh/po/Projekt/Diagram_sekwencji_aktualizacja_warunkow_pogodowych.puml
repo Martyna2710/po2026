@@ -1,0 +1,43 @@
+@startuml
+hide footbox
+
+actor Zegar
+participant ": Swiat" as Swiat
+participant ": zapisPogodowy" as Zapis
+
+activate Zegar
+
+Zegar -> Swiat : 1: aktualizujPogode(dzien, miesiac)
+activate Swiat
+
+Swiat -> Zapis : 1.1: getPrzypisanyDzien()
+activate Zapis
+Zapis --> Swiat : 1.2: przypisanyDzien
+deactivate Zapis
+
+Swiat -> Zapis : 1.3: getPrzypisanyMiesiac()
+activate Zapis
+Zapis --> Swiat : 1.4: przypisanyMiesiac
+deactivate Zapis
+
+Swiat -> Zapis : 1.5: getTemperature()
+activate Zapis
+Zapis --> Swiat : 1.6: temperatura
+deactivate Zapis
+
+Swiat -> Zapis : 1.7: getOpady()
+activate Zapis
+Zapis --> Swiat : 1.8: opady
+deactivate Zapis
+
+Swiat -> Zapis : 1.9: getWiatr()
+activate Zapis
+Zapis --> Swiat : 1.10: wiatr
+deactivate Zapis
+
+Swiat -> Swiat : 1.11: Zaktualizuj warunki pogodowe
+
+deactivate Swiat
+deactivate Zegar
+@enduml
+'Zegar wyzwala aktualizację wraz z nadejściem nowego dnia, a Swiat faktycznie aktualizuje warunki pogodowe na podstawie danych z zapisPogodowy.

@@ -16,12 +16,14 @@ wiatr: float
 'atrybuty przechowujące warunki pogodowe w DANYM KONKRETNYM MOMENCIE (od nich zależy praca pszczół)
 harmonogramPogody: List<zapisPogodowy>
 'działa jak baza danych na każdy dzień roku, z wpisanymi warunkami atmosferycznymi (temperatura, opady, wiatr) na dany dzień
+ule: List<Ul>
 + wczytajTabelaPogodowa()
 'inicjalizacja; wywoluje sie raz, na starcie, zeby zaladowac dane z pliku zawierajcego info o pogodzie
-+aktualizujPogode(dzień: short, miesiac: short)
++aktualizujPogode(dzien: short, miesiac: short)
 'mechanizm zmiany czasu; zmiana dnia w symulacji wywołuje tą metode; algorytm wew. niej przeszukuje listę harmonogramPogody, znajduje wpis z pasującą datą i nadpisuje aktualną temperaturą, opady i wiatr
 + czyJestBurza(): boolean
 'metoda "w locie" sprwdza stan opadów i wiatru; jeśli oba stany przekraczają dany limit, występuje burza
++ pobierzUl(ulID: short): Ul
 }
 'klasa Świat laczy się z klasą Ul-jeden swiat "zawiera" okreslona liczbe ("wiele") obiektow typu Ul
 class zapisPogodowy{
@@ -32,6 +34,8 @@ class zapisPogodowy{
 -opady: float
 -wiatr: float
 'wartosci pogody "zamrozone w czasie", przypisane do konkretnej daty
++getPrzypisanyDzien(): short
++getPrzypisanyMiesiac(): short
 +getTemperature(): float
 +getOpady(): float
 +getWiatr(): float
@@ -52,6 +56,7 @@ pieniadze: int
 package "Ul i Populacja" {
 'rdzen calego projektu, definiuje miejsce zycia owadow i ich hierarchie spoleczna
 class Ul {
+ulID: short
 halas: float
 'poziom hałasu wygenerowanego przez pszczoly
 pojemnoscMiodu: int
@@ -82,10 +87,12 @@ iloscCzerw: int
 + podajSyrop(ilosc: int)
 'float->int
 'pozwala dodać podaną liczbę (ilość) do wewnętrznej zmiennej zapasMiodu
++ obnizNastrojRojenia()
 + elekcja()
 'po śmierci królowej metoda wybiera pszypadkową czerw poniżej 3 dni i zmienia mu bool "mleczko" na true
 + getHalas(): float
 + getZapasMiodu(): int
++ getNastrojRojenia(): float
 'float->int
 'gettery, tak jak w relacji Swiat-zapisPogodowy
 'metody publiczne, przekazujace jak dziala Ul
