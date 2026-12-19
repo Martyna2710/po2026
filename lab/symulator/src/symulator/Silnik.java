@@ -60,3 +60,9 @@ public class Silnik extends Komponent {
     }
 }
 
+//dziedziczy po komponetn; maxObroty, obroty i 3 konstruktory przechowują aktualne i maksymalne obroty;
+//konstruktory wywołują super() (inicjalizując częsci z Kompomnent) i ustawiają obroty: domyślne, same obroty albo pełen zestaw danych;
+//Math.max i Math.min pilnują, zeby obroty nie były ujemne albo większe niż maksymalne; włączanie ustawia obroty na 800, a wyłącznie na 0;
+//zmiana obrotów: z parametrem zmniejsza/zwieksza je o zadana ilosc, bezargumentowo zmienia je o 100;
+//gettery zwracają na zewnątrz aktualne oraz maksymalne obroty;
+

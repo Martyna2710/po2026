@@ -8,18 +8,18 @@
             fx:controller="agh.po.symulatorgui.SamochodController"
             xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml">
-
-    <!-- GÓRA: cukierkowy róż -->
+    <!--importuje klocki: kontrolki, obrazki i kontenery układu; tworzy główny szkielet okna, podzielony
+    na 3 częsci: góra, lewo, śrdodek; łączy ten plik z klasą kontrolera - dzięki temu działają fx:id i onAction-->
     <top>
         <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #ff99cc;">
             <Label text="Samochód:" style="-fx-text-fill: #6b0036; -fx-font-weight: bold;"/>
             <ComboBox fx:id="carComboBox" prefWidth="180" promptText="Wybierz..."/>
             <Button fx:id="addCarButton" text="Dodaj nowy" style="-fx-base: #ff3399; -fx-text-fill: white;"/>
-            <Button fx:id="deleteCarButton" text="Usuń" style="-fx-base: #ff77bc;"/>
+            <Button fx:id="deleteCarButton" text="Usuń" onAction="#onDeleteCarButton" style="-fx-base: #ff77bc;"/>
         </HBox>
     </top>
-
-    <!-- LEWA STRONA: pudrowe tło i 4 panele w różnych odcieniach różu -->
+    <!--HBox układa elementy poziomo obok siebie - napis "Samochód", rozwijaną listę samochodów (carComboBox)
+    i przycisk dodaj nowy i usuń; style odpowiada za kolor tła, marginesy, kolor tekstu;-->
     <left>
         <VBox spacing="8" prefWidth="280" style="-fx-padding: 10; -fx-background-color: #ffe6f2;">
 
@@ -89,8 +89,10 @@
 
         </VBox>
     </left>
-
-    <!-- ŚRODEK: brokatowo-różowa mapa ze zdjęciem kotka -->
+    <!--VBox układa pionowo 4 zwijane panele TitledPane (po jednym dla samochodu, Silnika, Skrzyni biegów i Sprzęgła);
+    w środku każdego panelu są: etykiety i pola tekstowe (ustawione tak, żeby użytkownik nie mógł ich edytować, wyświetlają tylko aktualne dane);
+    w sekcji Samochod użyto GridPane, żeby kolumny były wyrównane; przyciski (Button) ułożone w HBoc=x, gdzie każdy ma onAction='#...' podpięte pod odpowiednią
+    metodę w SamochodCOntroller-->
     <center>
         <Pane fx:id="mapPane"
               style="-fx-background-color:
@@ -118,4 +120,5 @@
             </ImageView>
         </Pane>
     </center>
+    <!--wolna przestrzeń, w której położenie określa się ręcznie (klikając punkt na ekranie); większość odpowiada tutaj za wgląd; ImageView wyświetla obrazek kotka;-->
 </BorderPane>

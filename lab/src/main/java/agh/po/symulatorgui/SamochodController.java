@@ -39,13 +39,16 @@ public class SamochodController {
 
     @FXML private Pane mapPane;
     @FXML private ImageView carImageView;
+    //to uchwyty do kontrolek z samochod-view.fxml; JavaFX podstawia te gotowe elementy z okna programu pod zmienne w kontrolerze;
 
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
+    //kiedy coś dodamy albo usuniemy z tej listy, ComboBox (zwijana lista w oknie progrmu) sama sie zaktualizuje
     private Samochod samochod;
+    //przechowuje samochód, którym aktualnie sterujemy
 
     @FXML
     public void initialize() {
-        samochody.add(new Samochod()); // Twój Kotek (Korona Kielce)
+        samochody.add(new Samochod()); //Kotek (Korona Kielce)
         samochody.add(new Samochod("Fiat", "KR 12345", 1100));
         samochody.add(new Samochod("Audi", "KR 67890", 1500));
 
@@ -60,6 +63,8 @@ public class SamochodController {
 
         refresh();
     }
+    //tworzy 3 startowe auta i wrzuca je do zwijanej listy; wybiera pierwszy z nich jako aktywny; podpina reakcje na na zmiane wyboru z listy;
+    //na koniec wywołuje refresh, żeby pola od razu wypełniły sie danymi;
 
     private void refresh() {
         if (samochod == null) {
@@ -87,6 +92,8 @@ public class SamochodController {
         carImageView.setTranslateX(samochod.getPozycja().getX());
         carImageView.setTranslateY(samochod.getPozycja().getY());
     }
+    //przepisuje aktualny stan; jeśli samochód nie jest wybrany - czyści wszystkie pola i kończy; wpisuje do wszystkich TextField-ów
+    //aktualne wartości z getterów i zamienia je na tekst; zapis warunek ? "Tak" : "Nie" to skrócony if - zamienia true/false na czytelny napis; przesuwa samochód zgodnie z jego pozycją;
 
     @FXML
     private void onStartButton() {
@@ -161,6 +168,10 @@ public class SamochodController {
             refresh();
         }
     }
+    //prawie wszystkie metody przycisków robią ten sam schemat: sprawdzenie czy auto jest wybrane(if), wywołanie metody na samochod
+    // i odświeżenie refresh(), żeby od razu zaktualizować pola w oknie;
+    //onGearUpButton() / onGearDownButton() mają dodatkowo try {...} catch (Exception e) — łapią wyjątek ze SkrzyniaBiegow;
+    //onDeleteCarButton() usuwa aktualne auto z listy samochody, zaznacza pierwsze z pozostałych i odświeża ekran;
 
     private void pokazBlad(String wiadomosc) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -169,4 +180,5 @@ public class SamochodController {
         alert.setContentText(wiadomosc);
         alert.showAndWait();
     }
+    //tworzy i wyświetla okno z treścią przekazanego błędu;
 }

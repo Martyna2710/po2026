@@ -19,6 +19,12 @@ public class Samochod {
         this.silnik = silnik;
         this.skrzynia = skrzynia;
     }
+    public Samochod(String model, String nrRejestracyjny, double waga) {
+        this.model = model;
+        this.nrRejestracyjny = nrRejestracyjny;
+        this.waga = waga;
+        this.silnik = new Silnik(6000, 0);
+        this.skrzynia = new SkrzyniaBiegow(0, 5);}
 
     public void wlacz() {
         this.wlaczony = true;
@@ -91,19 +97,18 @@ public class Samochod {
         double wspolczynnik = 0.015;
         return wspolczynnik * silnik.getObroty() * skrzynia.getPrzelozenie();
     }
-    public Samochod(String model, String nrRejestracyjny, double waga) {
-        this.model = model;
-        this.nrRejestracyjny = nrRejestracyjny;
-        this.waga = waga;
-        this.silnik = new Silnik(6000, 0);
-        this.skrzynia = new SkrzyniaBiegow(0, 5);
-    }
 
     @Override
     public String toString() {
         return model + " (" + nrRejestracyjny + ")";
     }
 }
+//klasa łącząca wszystkie części w jedną całość; pola przechowują podstawowe dane o aucie oraz jego składowe: pozycja, silnik i skrzynia;
+//3 konstruktory to 3 sposoby tworzenia auta: bezargumentowy to domyślny, z gotowymi obiektami pozwala samemu włożyć własne elementy, z danymi auta ustawia podstawowe
+//parametry silnika i skrzyni, pozwalając na własny wybór modelu numeru rejestracyjnego itp.;
+//sterowanie samochodem: wlacz()/wylacz() uruchamia/zatrzymuje silnik, przy wyłączeniu wrzuca bieg na jałowy; zwiekszBieg()/zmniejszBieg() wywołuje zmiane
+//biegu w skrzyni i przepuszcza dalej wyjątek, jeśli zmiana się nie uda; dodajGazu()/ujmijGazu() zmienia obroty silnika o 500; wcisnijSprzeglo()/zwolnijSprzeglo() sięga do
+//sprzegła przez skrzynie i je wciska/zwalnia; getter udostępniają na zewnątrz stan auta; toString() zwraca czytelny tekst model(nr rejestracyjny), żeby był ładnie widoczny w interfejsie graficznym;
 
 
 

@@ -30,3 +30,7 @@ public class Sprzeglo extends Komponent {
         return this.stanSprzegla;
     }
 }
+
+//pole boolean stanSprzegla i 3 konstruktory - true = wciśnięte, false = zwolnione; konstruktory wywołują super()
+//i pozwalają stworyc domyślne sprzegło, z podanym stanem początkowym oraz  zpełnymi danymi komponentu; getter udostępnia'
+//na zewnątrz stan sprzęgła;

@@ -37,3 +37,7 @@ public abstract class Komponent {
     }
 }
 
+//wspólna, abstrakcyjna klasa bazowa dla wszystkich częsci auta; można po niej tylko dziedziczyć;
+//2 konstruktory, przyjmujący argumenty i domyślny; pola producent, model, nazwa, itp. to cechy
+//dziedziczone przez wszystkie elementy samochodu; gettery pozwalają odczytać dane z zewnątrz;
+

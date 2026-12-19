@@ -66,3 +66,7 @@ public class SkrzyniaBiegow extends Komponent {
         return this.sprzeglo;
     }
 }
+ //dziedziczy po komponent i posiada obiekt sprzeglo; pola i 4 konstruktory - przechowują
+// obecny bieg, liczbę biegów i sprzęgło, 4 sposoby tworzenia: domyślny, z samymi biegami, własny obiekt sprzeglo i pełen zestaw
+// parametrów przekazany (super()) z klasy nadrzędnej komponent; zmiana biegów - o jeden jednocześnie, o ile sprzęgło jest wciśnięte (jeśli nie
+//to wyjątek); biegJalowy() usatwia bieg na 0 bez sprzęgła (potrzebne przy wyłączaniu samochodu); gettery zwracają na zewnątrz przełożenie biegu oraz obiekt sprzeglo;
