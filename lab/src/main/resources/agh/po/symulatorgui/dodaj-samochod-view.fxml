@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="340"
+      style="-fx-padding: 16; -fx-background-color: #ffe6f2;"
+      fx:controller="agh.po.symulatorgui.DodajSamochodController"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml">
+    <!-- główny kontener VBox układa elementy pionowo; fx:controller łączy ten formularz z klasą DodajSamochodController -->
+
+    <Label text="Dodaj nowy samochód"
+           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #6b0036;"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="modelTextField" promptText="np. Toyota" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nr rej.:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="registrationTextField" promptText="np. KR 54321" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Waga (kg):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="weightTextField" text="1200" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Silnik:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="engineComboBox" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Liczba biegów:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="gearsComboBox" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+    <!-- GridPane równo układa formularz w 2 kolumnach (etykieta po lewej, pole do wpisania lub rozwijana lista po prawej);
+    silnik i liczbę biegów wybieramy z ComboBox zamiast wpisywać ręcznie -->
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"
+                style="-fx-base: #ff77bc;"/>
+        <Button fx:id="confirmButton" text="Dodaj" onAction="#onConfirmButton"
+                style="-fx-base: #ff3399; -fx-text-fill: white;"/>
+    </HBox>
+    <!-- HBox układa poziomo przyciski Anuluj i Dodaj, podpięte przez onAction pod metody w DodajSamochodController -->
+</VBox>

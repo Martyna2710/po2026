@@ -9,17 +9,17 @@
             xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml">
     <!--importuje klocki: kontrolki, obrazki i kontenery układu; tworzy główny szkielet okna, podzielony
-    na 3 częsci: góra, lewo, śrdodek; łączy ten plik z klasą kontrolera - dzięki temu działają fx:id i onAction-->
+    na 3 częsci: góra, lewo, środek; łączy ten plik z klasą kontrolera - dzięki temu działają fx:id i onAction-->
     <top>
         <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #ff99cc;">
             <Label text="Samochód:" style="-fx-text-fill: #6b0036; -fx-font-weight: bold;"/>
             <ComboBox fx:id="carComboBox" prefWidth="180" promptText="Wybierz..."/>
-            <Button fx:id="addCarButton" text="Dodaj nowy" style="-fx-base: #ff3399; -fx-text-fill: white;"/>
+            <Button fx:id="addCarButton" text="Dodaj nowy" onAction="#onAddCarButton" style="-fx-base: #ff3399; -fx-text-fill: white;"/>
             <Button fx:id="deleteCarButton" text="Usuń" onAction="#onDeleteCarButton" style="-fx-base: #ff77bc;"/>
         </HBox>
     </top>
     <!--HBox układa elementy poziomo obok siebie - napis "Samochód", rozwijaną listę samochodów (carComboBox)
-    i przycisk dodaj nowy i usuń; style odpowiada za kolor tła, marginesy, kolor tekstu;-->
+    i przyciski Dodaj nowy i Usuń; style odpowiada za kolor tła, marginesy, kolor tekstu;-->
     <left>
         <VBox spacing="8" prefWidth="280" style="-fx-padding: 10; -fx-background-color: #ffe6f2;">
 
@@ -89,10 +89,10 @@
 
         </VBox>
     </left>
-    <!--VBox układa pionowo 4 zwijane panele TitledPane (po jednym dla samochodu, Silnika, Skrzyni biegów i Sprzęgła);
+    <!--VBox układa pionowo 4 zwijane panele TitledPane (po jednym dla Samochodu, Silnika, Skrzyni biegów i Sprzęgła);
     w środku każdego panelu są: etykiety i pola tekstowe (ustawione tak, żeby użytkownik nie mógł ich edytować, wyświetlają tylko aktualne dane);
-    w sekcji Samochod użyto GridPane, żeby kolumny były wyrównane; przyciski (Button) ułożone w HBoc=x, gdzie każdy ma onAction='#...' podpięte pod odpowiednią
-    metodę w SamochodCOntroller-->
+    w sekcji Samochód użyto GridPane, żeby kolumny były wyrównane; przyciski (Button) ułożone w HBox, gdzie każdy ma onAction="#..." podpięte pod odpowiednią
+    metodę w SamochodController-->
     <center>
         <Pane fx:id="mapPane"
               style="-fx-background-color:
@@ -113,12 +113,12 @@
                      radial-gradient(center 82% 40%, radius 0.5%, rgba(255,20,147,0.6) 0%, rgba(255,20,147,0) 100%),
                      radial-gradient(center 42% 35%, radius 0.5%, rgba(255,20,147,0.5) 0%, rgba(255,20,147,0) 100%);">
             <Label text="Mapa ✨" layoutX="10" layoutY="10" style="-fx-text-fill: #6b0036; -fx-font-weight: bold;"/>
-            <ImageView fx:id="carImageView" fitWidth="60" fitHeight="60" preserveRatio="true" layoutX="50" layoutY="50">
+            <ImageView fx:id="carImageView" fitWidth="60" fitHeight="60" preserveRatio="true" layoutX="0" layoutY="0">
                 <image>
                     <Image url="@/images/Kotek.jpg"/>
                 </image>
             </ImageView>
         </Pane>
     </center>
-    <!--wolna przestrzeń, w której położenie określa się ręcznie (klikając punkt na ekranie); większość odpowiada tutaj za wgląd; ImageView wyświetla obrazek kotka;-->
+    <!--wolna przestrzeń, w której położenie określa się ręcznie (klikając punkt na ekranie); większość odpowiada tutaj za wygląd; ImageView wyświetla obrazek kotka;-->
 </BorderPane>
