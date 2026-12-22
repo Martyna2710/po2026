@@ -1,158 +1,257 @@
 @startuml
 skinparam classAttributeIconSize 0
-'wyłącza kolorowe ikony kółek i kwadratów przy zmiennych oraz metodach, wymuszając w ich miejsce wyświetlanie klasycznych znaków tekstowych z UML (+ dla metod publicznych, - dla prywatnych, # dla chronionych)
 skinparam monochrome false
-'wykres jest kolorowy, nie w odcieniach szarosci
+
 package "Środowisko i Zarządzanie" {
-'ten pakiet odpowiada za zewnetrzne warunki symulacji i interakcje zarzadzajacego (pszczelarza) z aplikacja
-class Swiat {
-'klasa reprezentuje srodowisko
-dzien: short
-miesiac: short
-'atrybuty określające datę
-temperatura: float
-opady: float
-wiatr: float
-'atrybuty przechowujące warunki pogodowe w DANYM KONKRETNYM MOMENCIE (od nich zależy praca pszczół)
-harmonogramPogody: List<zapisPogodowy>
-'działa jak baza danych na każdy dzień roku, z wpisanymi warunkami atmosferycznymi (temperatura, opady, wiatr) na dany dzień
-ule: List<Ul>
-+ wczytajTabelaPogodowa()
-'inicjalizacja; wywoluje sie raz, na starcie, zeby zaladowac dane z pliku zawierajcego info o pogodzie
-+aktualizujPogode(dzien: short, miesiac: short)
-'mechanizm zmiany czasu; zmiana dnia w symulacji wywołuje tą metode; algorytm wew. niej przeszukuje listę harmonogramPogody, znajduje wpis z pasującą datą i nadpisuje aktualną temperaturą, opady i wiatr
-+ czyJestBurza(): boolean
-'metoda "w locie" sprwdza stan opadów i wiatru; jeśli oba stany przekraczają dany limit, występuje burza
-+ pobierzUl(ulID: short): Ul
+'pakiet Środowisko i Zarządzanie zajmuje się wszystkim, co dzieje się na zewnątzr ula:
+'czas, pogoda, pasieka i działania pszczelarza (przeglądy i alerty)
+    class Swiat {
+    'odpowiada za zegar, pogode i jest takim pudełkiem, w którym istanieje cała pasieka
+        - dzien: short
+        - miesiac: short
+        'dzień i miesiąc odpowiadają za aktualną datę w symulacji
+        - temperatura: float
+        - opady: float
+        - wiatr: float
+        'temperatura, opady i wiatr odpowiadają za obowiązującą w dany dzień pogodę
+        - harmonogramPogody: List<zapisPogodowy>
+        'lista z bazą pogodową na kolejne dni w roku
+        - ule: List<Ul>
+        'ule to lista wszystkich uli w pasiece
+        + wczytajTabelePogodowa()
+        'uruchamia się raz na starcie, ładuje dane pogodowe z pliku do harmonogramPogody
+        + aktualizujPogode(dzien: short, miesiac: short)
+        'przy zmianie dnia szuka pasującej daty w harmonogramPogody i podmienia bieżące temperatura, opady i wiatr
+        + czyJestBurza(): boolean
+        'sprawdza, czy opady i wiatr są na tyle duże, żeby wywołać burzę
+        + pobierzUl(ulID: short): Ul
+        'wyszukuje i zwraca konkretny ul z listy ule po jego numerze ID
+        + getDzien(): short
+        + getMiesiac(): short
+        + getTemperatura(): float
+        'gettery pozwalające innym klasom (Ul, Truten) bezpiecznie odczytywać prywatne pola Swiat
+    }
+
+    class zapisPogodowy {
+    'reprezentuje jeden wiersz z tabeli pogodowej (zestaw warunków pogodowych przypisany do konkretnej daty)
+        - przypisanyDzien: short
+        - przypisanyMiesiac: short
+        'dzień i miesiąc, do których przypisany jest ten wpis
+        - temperatura: float
+        - opady: float
+        - wiatr: float
+        'wartości pogody zapisane dla tej daty
+        + getPrzypisanyDzien(): short
+        + getPrzypisanyMiesiac(): short
+        + getTemperature(): float
+        + getOpady(): float
+        + getWiatr(): float
+        'metody publiczne - gettery, tylko do odczytu dla klasy Swiat
+    }
+
+   class Pszczelarz {
+    'zarządca pasieki; wykonuje akcje na ulach, prowadzi harmonogram przeglądów i przechowuje historię alertów
+        - pieniadze: int
+        'budżet pszczelarza (wydawany np. na dokarmianie pszczół)
+        - harmonogramPrzegladow: List<Przeglad>
+        'lista zaplanowanych i wykonanych przeglądów uli
+        - historiaAlertow: List<AlertRojenia>
+        'pełne archiwum odebranych alertów (aktywnych i już obsłużonych)
+        + sprawdzUl(ul: Ul)
+        'odczytuje stan ula przez gettery (hałas, temperaturę, wilgotność, miód, nastrój rojenia)
+        + zapobiegajRojowi(ul: Ul)
+        'wywołuje obnizNastrojRojenia() w ulu i oznacza aktywny alert tego ula jako obsłużony
+        + dokarmiaj(ul: Ul, ilosc: int)
+        'pobiera koszt z pieniadze i podaje syrop do ula metodą ul.podajSyrop(ilosc)
+        + zaplanujPrzeglad(ulID: short, dzien: short, miesiac: short, notatka: String)
+        'tworzy nowy obiekt Przeglad i dodaje go do harmonogramPrzegladow
+        + wykonajPrzeglad(przeglad: Przeglad, ul: Ul)
+        'sprawdza wskazany ul i oznacza dany przegląd jako wykonany
+        + odbierzAlert(alert: AlertRojenia)
+        'dopisuje nowy alert do historiaAlertow (nie usuwa starych)
+        + getHarmonogramPrzegladow(): List<Przeglad>
+        'zwraca listę przeglądów (do wyświetlenia np. w GUI)
+        + getAktywneAlerty(): List<AlertRojenia>
+        'zwraca tylko nieobsłużone alerty (obsluzony == false)
+        + getHistoriaAlertow(): List<AlertRojenia>
+        'zwraca wszystkie alerty — aktywne i archiwalne
+        + getHistoriaAlertowDlaUla(ulID: short): List<AlertRojenia>
+        'zwraca historię alertów przefiltrowaną dla jednego wybranego ula
+        +sprzedajMiod(ul: Ul, ilosc: int)
+        'wywuluje ul.pobierzMiod(ilosc), przelicza pobrany miód na cene i dopisuje zysk do pieniadze
+        +getPieniadze(): int
+        'getter, żeby można było wyświetlić aktualny stan konta w GUI
+    }
+
+    class Przeglad {
+    'reprezentuje pojedynczy wpis w harmonogramie przeglądów pszczelarza (kiedy i jaki ul trzeba sprawdzić)
+        - ulID: short
+        'numer ula, którego dotyczy zaplanowany przegląd
+        - dzien: short
+        - miesiac: short
+        'zaplanowana data wykonania przeglądu
+        - notatka: String
+        'opis celu przeglądu lub uwagi pszczelarza (np. "sprawdzić zapas miodu")
+        - wykonany: boolean
+        'status przeglądu (false = zaplanowany, true = już wykonany)
+        + oznaczJakoWykonany()
+        'zmienia wykonany na true po przeprowadzeniu przeglądu przez pszczelarza (wykonajPrzeglad)
+        + getUlID(): short
+        + getDzien(): short
+        + getMiesiac(): short
+        + getNotatka(): String
+        + isWykonany(): boolean
+        'gettery tylko do odczytu dla Pszczelarz i GUI (wyświetlanie harmonogramu przeglądów)
+    }
+
+    class AlertRojenia {
+    'na koniec każdego dnia (po ul.symulujDzien(swiat)) sprawdzamy ul.sprawdzAlertRojenia(dzien, miesiac);
+    'jeśli nastrój przekroczy dany próg, Ul automatycznie tworzy obiekt AlertRojenia i przekazuje go pszczelarzowi
+    'przez odbierzAlert(alert) - w GUI wyskakuje powiadomienie
+        - ulID: short
+        'numer ula, którego dotyczy ostrzerzenie
+        - poziomNastroju: float
+        'wartosc nastrojuRojenia w momencie powstania alertu
+        - dzien: short
+        - miesiac: short
+        'data wygenerowania alertu
+        - komunikat: String
+        'tekst ostrzeżenia
+        - obsluzony: boolean
+        'czy pszczelarz już zareagował na ten komunikat
+        + oznaczJakoObsluzony()
+        'ustawia obsluzony na true (np. po wywołaniu zapobiegajRojowi), żeby alert nie wisiał wiecznie
+        + getUlID(): short
+        + getPoziomNastroju(): float
+        + getKomunikat(): String
+        + isObsluzony(): boolean
+        'gettery pozwalające pszczelarzowi i GUI odczytać treść alertu
+        + getDzien(): short
+        + getMiesiac(): short
+        'gettery zwracające datę powstania alertu (potrzebne do wyświetlania hostorii alertów)
+    }
 }
-'klasa Świat laczy się z klasą Ul-jeden swiat "zawiera" okreslona liczbe ("wiele") obiektow typu Ul
-class zapisPogodowy{
--przypisanyDzien: short
--przypisanyMiesiac: short
-'atrybuty określające datę do której przypisany jest konkretny zestaw pogodowy
--temperatura: float
--opady: float
--wiatr: float
-'wartosci pogody "zamrozone w czasie", przypisane do konkretnej daty
-+getPrzypisanyDzien(): short
-+getPrzypisanyMiesiac(): short
-+getTemperature(): float
-+getOpady(): float
-+getWiatr(): float
-'w programowaniu obiektowym wartości w klasie są prywatne; jeśli klasa Swiat będzie potrzebowała odczytać warunki z danego dnia, musi użyć publicznej metody getXXX, która zwróci jej tą wartość
-}
-class Pszczelarz {
-pieniadze: int
-+ sprawdzUl(ul: Ul)
-+ zapobiegajRojowi(ul: Ul)
-+dokarmiaj(ul:Ul, ilosc: int)
-'metoda-dokarmianie z wykorzystaniem pieniędzy pszczelarza
-}
-'klasa Pszczelarz definuje, jakie akcje zarzadca pasieki moze wykonac na ulu
-'posiada publiczne metody sprawdz(ul: Ul) oraz zapobiegajRojowi(ul: Ul), ktore jak argument przyjmuja referencje do konkretnego ula
-'klase Pszczelarz laczy z klasa Ul przerywana linia-oznacza to, ze Przczelarz uzywa obiektow klasy Ul do wykonywania swoich operacji
-'klasa Pszczelarz nie posiada wlasnych atrybutow stanu
-}
+
 package "Ul i Populacja" {
-'rdzen calego projektu, definiuje miejsce zycia owadow i ich hierarchie spoleczna
-class Ul {
-ulID: short
-halas: float
-'poziom hałasu wygenerowanego przez pszczoly
-pojemnoscMiodu: int
-pojemnoscPszczol: int
-'dwa osobne limity miejsca, pozwala weryfikowac czy nie brakuje miejsca na nowy miod i nowe pszczoly
-zapasMiodu: int
-'zapas miodu: float -> int
-'ile aktualnie miodu jest zgromdzone w ulu
-nastrojRojenia: float
-'wskaźnik napięcia pszczółek 0.o
-iloscRobotnic: int
-iloscTrutni: int
-iloscCzerw: int
-'usunęłam licznik królowych
-'licznik poszczegolnych grup owadow
-'usunełam liczbę mateczników i metodę usuń mateczniki
-+ zamagazynujMiod(ilosc: int)
-'float->int
-'pszczoly przynasza miod do ula
-'ilość specjalnie zbudowanych komór dla nowych królowych
-+ rojenie(nastrojRojenia: float)
-'usunełam z rojenia argument ilość królowych
-'metoda zarzadzajaca rojeniem w ulu
-+ symulujDzien(swiat: Swiat)
-'serce symulacji; każdego dnia funkcja pobierze informacje z klasy Swiat i na tej podstawie odejmie (lub doda) miód do ula i zaktualizuje liczebnośc pszczół
-'PUBLICZNE METODY DLA PSZCZELARZA:
-'metoda, ktora po wywołaniu wyzeruje zminną liczbaMatecznikow wewnątrz ula
-+ podajSyrop(ilosc: int)
-'float->int
-'pozwala dodać podaną liczbę (ilość) do wewnętrznej zmiennej zapasMiodu
-+ obnizNastrojRojenia()
-+ elekcja()
-'po śmierci królowej metoda wybiera pszypadkową czerw poniżej 3 dni i zmienia mu bool "mleczko" na true
-+ getHalas(): float
-+ getZapasMiodu(): int
-+ getNastrojRojenia(): float
-'float->int
-'gettery, tak jak w relacji Swiat-zapisPogodowy
-'metody publiczne, przekazujace jak dziala Ul
-'metody-typy w naiwasach-argumenty wejsciowe-okresla jakich obiektow lub wartosci metoda potrzebuje z zewnatrz do poprawnego wykonania zadania
-'metody-po dwukropku-wyniki dzialania-wskazuja, co metoda zwraca po zakonczeniu obliczen
+'rdzeń całej symulacji - opisuje wnętrze ula, warunki panujące w środku oraz społeczność pszczół
+
+    class Ul {
+    'reprezentuje pojedynczy ul
+        - ulID: short
+        'unikalny numer ula
+        - halas: float
+        'poziom hałasu w ulu
+        - temperaturaWewnetrzna: float
+        - wilgotnosc: float
+        'mikroklimat wewnątrz ula, używany do monitorowania kolonii (zależy od pogody ze Swiat i liczebności pszczół)
+        - pojemnoscMiodu: int
+        - pojemnoscPszczol: int
+        'górne limity - ile maksymalnie miody i pszczół mieści się w ulu
+        - zapasMiodu: int
+        'aktualna ilość zgromadzonego pokarmu (miodu i syropu)
+        - nastrojRojenia: float
+        'poziom napięcia w kolonii; gdy urośnie za bardzo generuje alert, a potem prowadzi do wyrojenia
+        - iloscRobotnic: int
+        - iloscTrutni: int
+        - iloscCzerw: int
+        'bieżące liczniki poszczególnych grup owadów
+        - pszczoly: List<Pszczola>
+        'lista wszystkich żywych obiektów Pszczola mieszkających w ulu
+        + zamagazynujMiod(ilosc: int)
+        'dokłada miód przyniesiony przez robotnice do zapasMiodu (nie przekraczając pojemnoscMiodu)
+        + rojenie(nastrojRojenia: float)
+        'gdy napięcie przekroczy maksymalny próg, stara królowa i część robotnic odlatują z ula, a nastrojRojenia spada
+        + symulujDzien(swiat: Swiat)
+        'serce symulacji - rogrywa 1 dzień w ulu: pobiera pogodę ze Swiat, akrmi pszczoły, usuwa martwe, uruchamia akcje każdego
+        'rodzaju pszczoły i aktualizuje wszystkie liczniki oraz mikroklimat
+        + podajSyrop(ilosc: int)
+        'metoda dla pszczelarza (dokarmianie); zwiększa zapas miodu
+        +pobierzMiod(ilosc: int): int
+        'metoda dla pszczelarza (pobieranie miodu); odejmuje podaną ilość z zapasMiodu (nie schodząc poniżej 0) i zwraca, ile miodu udało się pobrać
+        + obnizNastrojRojenia()
+        'metoda dla Pszczelarz (zapobiegajRojowi); zmniejsza nastrojRojenia, aby powstrzymać wyrojenie)
+        + elekcja()
+        'wywoływana po stracie królowej; losuje młody Czerw (poniżej 3 dni) i włącza mu mleczko (ustawMleczko()), żeby wyrósł na nową królową
+        + sprawdzAlertRojenia(dzien: short, miesiac: short): AlertRojenia
+        'jeśli nastrojRojenia przekroczy próg ostrzegawczy, tworzy i zwraca obiekt AlertRojenia dla pszczelarza (jak jest spokojnie - zwraca null)
+        + getHalas(): float
+        + getTemperaturaWewnetrzna(): float
+        + getWilgotnosc(): float
+        + getZapasMiodu(): int
+        + getNastrojRojenia(): float
+        'gettery udostępniające monitoring GUI i Pszczelarz
+    }
+
+    abstract class Pszczola {
+    'klasa abstrakcyjna, szablon dla wszystkich rodzzajów owadów
+        # wiek: short
+        # sytosc: float
+        # ulID: short
+        'znak # oznacza, że dostęp do tych pól mają wszystkie klasy dziedziczące oraz inne klasy z tego samego pakietu, ale nikt spoza pakietu
+        'wiek owada, poziom najedzenia (0=śmierć z głodu) i numer ula, do którego należy pszczoła
+        + jedz(ul: Ul)
+        'pobiera miód z ula, do którego przypisany jest owad i zwiększa jego sytość
+        + umrzyj(wiek: short, sytosc: float): boolean
+        'sprawdza, czy owad umiera ze starości albo z głodu
+    }
+
+    class Czerw extends Pszczola {
+    'młody owad, stadium rozwojowe
+        - plec: boolean
+        'płeć larwy (np. true=samica, false =samiec)
+        - mleczko: boolean
+        'czy larwa dostaje mleczko pszczele (decyduje, czy samica stanie się królową, czy robotnicą)
+        + dorosnij(plec: boolean, mleczko: boolean): Pszczola
+        'gdy czer osiągnie odpowiedni wiek, zwraca nowy obiekt dorosłej kasty
+        + ustawMleczko()
+        'wywoływane przez Ul.elekcja(); przestawia mleczko na true
+    }
+
+    class Robotnica extends Pszczola {
+    'główna siła robocza kolonii
+        - talent: float
+        'losowana przy narodzinach wydajność zbierania pokarmu
+        + pracuj(talent: float, pogoda: Swiat, ul: Ul)
+        'sprawdza pogodę ze Swiat (w burzę lub chłód nie lata), a przy dobrych warunkach zbiera miód proporcjonalnie
+        ' do talent i przekazuje fo do ula przez ul.zamagazynujMiod(...)
+    }
+
+    class Krolowa extends Pszczola {
+    'odpowiada za powiększanie populacji ula
+        - ciaze: int
+        'zapas płodności zdobyty podczas godów, wykorzystywany do składania jaj
+        + gody(iloscTrutni: int)
+        'lot godowy; uzupełnia pole ciaze w zależności od liczby dostępnych trutni
+        + zlozJaja(ciaze: int): int
+        'zużywa część ciaze i zwraca liczbę złożonych jaj, na podstawie której Ul tworzy nowe obiekty Czerw
+    }
+
+    class Truten extends Pszczola {
+    'potrzebny królowej do godów, ale nie pracuje i tylko zjada miód
+        + wygnanie(miesiac: short, iloscCzerwu: int): boolean
+        'ocenia na podstawie pory roku (miesiąc) i liczby czerwiu, czy robotnice wyganiają trutnia przed zimą;
+        'zwraca true, żeby Ul usunął go z listy
+    }
 }
-abstract class Pszczola {
-'klasa Pszczola jest abstarkcyjna, bo nie wystepuje ona w aplikacji, sluzy jako wspolny fundament dla konkretnych kast np. Robotnica albo Krolowa
-# wiek: short
-# sytosc: float
-# ulID: short
-'atrybuty konkretnej pszczoly, wiek, sytosc, IDula do którego należy
-+ jedz(ul: Ul)
-+ umrzyj(wiek: short, sytosc: float): boolean
-}
-class Czerw extends Pszczola {
-plec: boolean
-'np. true=samica, false=samiec
-mleczko: boolean
-'odnosi sie do mleczka pszczelego; ten czynnik (czy larwa jest intensywanie karmiona) decyduje, czy samica wyrosnie na robotnice, czy na krolowa
-+ dorosnij(plec: boolean, mleczko: boolean): Pszczola
-'ewolucja; jako argument przyjmuje płeć i stan wykarmienia; wynikiem beędzie nowy obiekt typu Pszczoła (np. Robotnica albo Krolowa)
-+ustawMleczko()
-'pozwala ustawić tą wartość podczas elekcji
-}
-'class [...] extends-sluzy do tworzenia relacji dziedziczenia, co czyni klase Czerw podklasa abstarkcyjniej klasy bazowej Pszczola
-class Robotnica extends Pszczola {
-talent: float
-'wylosowana na etapie "narodzin" wartość, która określa, jak dobrą zbieraczką jest pszczoła
-+ pracuj(talent: float, pogoda: Swiat, ul: Ul)
-'metoda akcji, zależna od talentu pszczoły i od aktualnych warunków pogodowych; pszczola przynosi miod do ula
-}
-class Krolowa extends Pszczola {
-'usunelam bool "glowna"
-ciaze: int
-'określa zapas nasienia zebranego podaczas godów (...XD)
-+ gody(iloscTrutni: int)
-'określa, jak bardzo powiększy się atrybut ciaze
-+ zlozJaja(ciaze: int): int
-'wykorzystuje zapas z atrybuty ciaze; zwraca liczbę wyprodukowanych jaj, którą Ul doda do iloscCzerewu
-}
-class Truten extends Pszczola {
-+ wygnanie(miesiac: short, iloscCzerwu: int): boolean
-'pozbywanie się trutni na zimę na podstawie miesiąca i ilości czerwiu
-}
-}
+
 Swiat "1" *-- "wiele" Ul : zawiera >
-'*--generuje ciagla linie z czarnym rombem; oznacza to kompozycje(przynaleznosc)-jeden obiekt Swiat sklada sie z wielu obiektow Ul i calkowicie zalrzadza ich istnienem
-'znak na koncu oznacza kierunek czytania relacji
-'relacja jeden do wielu
+'jeden świat posiada całą pasiekę (ule) i w pełni zarządza istnieniem uli
 Swiat "1" *-- "wiele" zapisPogodowy : korzysta z bazy >
-'kompozycja: świat posiada bazę dni z predefiniowaną pogodą
-Ul "1" o-- "wiele" Pszczola : zamieszkuje <
-'o-- tworzy linie zakonczona pustym rombem, reprezentuje to agregacje-Ul zawiera w sobie kolekcje owadow, ale kazda Pszczola stanowi niezalezny byt, ktory mozna swobonie dodawac lub usuwac
+'wpisy z tabeli pogody należą wyłącznie do świata (harmonogramPogody)
+Pszczelarz "1" *-- "wiele" Przeglad : planuje >
+'zaplanowane przeglądy powstają u ppszczelarza i stanowią jego prywatny harmonogam
+Pszczelarz "1" o-- "wiele" AlertRojenia : odbiera >
+'pszczelarz przechowuje odebrane alerty w historiaAlertow, ale nie on je tworzy (powstają w Ul)
 Pszczelarz ..> Ul : opiekuje się >
-'..> rysuje linie przerywana z otwarta strzalka w strone ula-relacja zaleznosci-klasa Pszczelarz nie zapisuje ula wewnatrz siebie jako stalego atrybutu, ale potrzebuje obiektow tego typu na chwile, do wykonywania metod
+'pszczelarz nie trzyma uli na stałe jako pola; dostaje konkretny Ul tylko na chwilę jako parametr metod (sprawdzUl, dokarmiaj, zapobiegajRojowi, sprzedajMiod)
+Ul "1" o-- "wiele" Pszczola : zamieszkuje <
+'ul zawiera kolekcję pszczoly, ale owady są niezależnymi bytami (mogą się rodzić, umierać albo odlecieć podczas rojenia bez niszczenia ula)
+Ul ..> AlertRojenia : generuje >
+'ul nie magazynuje alertów u siebie; w sprawdzAlertRojenia(...) tylko tworzy obiekt AlertRojenia i oddaje go dalej
 Krolowa ..> Czerw : składa >
-'zależność: metoda zlozJaja() u krolowej produkuje nowy czerw
+'metoda zlozJaja() u królowej powoduje powstawanie nowych obiektów Czerw
 Czerw ..> Robotnica : dorasta w >
 Czerw ..> Krolowa : dorasta w >
 Czerw ..> Truten : dorasta w >
-'zależności ewolucyjne: metoda dorosnij() u czerwiu decyduje, w jaką kastę zamienisię owad na podstawie płci i mleczka
+'relacje ewolucyjne: metoda dorosnij() w Czerw na podstawie płci i mleczka zwraca nowy obiekt jednej z trzech dorosłych kast
 @enduml

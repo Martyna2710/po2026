@@ -6,11 +6,18 @@ skinparam packageStyle rectangle
 
 actor "Pszczelarz" as Pszczelarz
 
-rectangle "Symulacja Pasieki" {
-    usecase "Sprawdzanie stanu ula" as UC_Sprawdz
+rectangle "System Zarządzania Ulem Pszczelim" {
+    usecase "Monitorowanie stanu ula\n(temp., wilgotność, miód, hałas)" as UC_Sprawdz
     usecase "Zapobieganie rojeniu" as UC_Rojenie
     usecase "Dokarmianie ula" as UC_Dokarmiaj
-    usecase "Wczytanie tabeli pogodowej" as UC_Wczytaj
+    usecase "Pobieranie i sprzedaż miodu" as UC_Sprzedaj
+
+    usecase "Planowanie przeglądu" as UC_Planuj
+    usecase "Wykonanie przeglądu" as UC_Wykonaj
+
+    usecase "Przeglądanie alertów\ni historii alertów" as UC_Alerty
+    usecase "Generowanie alertu\no rojeniu" as UC_GenerujAlert
+
     usecase "Aktualizacja warunków\npogodowych" as UC_Pogoda
     usecase "Symulacja dnia w pasiece" as UC_Symuluj
 }
@@ -18,11 +25,50 @@ rectangle "Symulacja Pasieki" {
 actor "Zegar" as Zegar
 
 Pszczelarz -- UC_Sprawdz
-Pszczelarz -- UC_Wczytaj
+Pszczelarz -- UC_Planuj
+Pszczelarz -- UC_Wykonaj
+Pszczelarz -- UC_Alerty
 
 UC_Symuluj -- Zegar
 UC_Pogoda <.. UC_Symuluj : <<include>>
+UC_Symuluj <.. UC_GenerujAlert : <<extend>>
 
+UC_Wykonaj ..> UC_Sprawdz : <<include>>
 UC_Sprawdz <.. UC_Rojenie : <<extend>>
 UC_Sprawdz <.. UC_Dokarmiaj : <<extend>>
+UC_Sprawdz <.. UC_Sprzedaj : <<extend>>
+UC_Alerty <.. UC_Rojenie : <<extend>>
+
+'AKTORZY - to ktoś lub coś z zewnątrz systemu, kto korzysta z aplikacji lub uruchamia w niej jakieś działanie;
+'1. Pszczelarz - główny aktor; użytkownik aplikacji (klika w GUI); wykonuje wszystkie interakcje związane z zarządzaniem pasieką:
+'monitoruje ule, planuje i wykonuje przeglądy, przegląda alerty i ich historię, a w razie potrzeby dokarmia pszczoły, sprzedaje miód lub zapobiega rojeniu;
+'2. Zegar - aktor systemowy; reprezentuje upływ czasu w symulacji; wyzwala automatyczny cykl Symulacja dnia w pasiece (a w jego ramach aktualizację pogody i ewentualne alerty);
+'Ul i Pszczoła NIE SĄ AKTORAMI - to elementy wewnątrz systemu, a nie zewnętrzni użytkownicy;
+
+'PRZYPADKI UŻYCIA - funkcje systemu, co on robi i co się w nim dzieje;
+'Po stronie pszczelarza:
+'1. monitorowanie stanu ula (temp., wilgotność, miód, hałas) – odczyt bieżących parametrów wybranego ula (sprawdzUl + gettery z Ul).
+'2. zapobieganie rojeniu – interwencja pszczelarza obniżająca napięcie w ulu i zamykająca aktywny alert (zapobiegajRojowi → obnizNastrojRojenia).
+'3. dokarmianie ula – podanie syropu pszczołom za pieniądze pszczelarza (dokarmiaj → podajSyrop).
+'4. pobieranie i sprzedaż miodu – miodobranie z ula i doliczenie zysku do budżetu (sprzedajMiod → pobierzMiod).
+'5. planowanie przeglądu – dopisanie nowej wizyty z datą i notatką do harmonogramu (zaplanujPrzeglad → Przeglad).
+'6. wykonanie przeglądu – skontrolowanie ula w zaplanowanym terminie i oznaczenie przeglądu jako wykonany (wykonajPrzeglad → oznaczJakoWykonany).
+'7. przeglądanie alertów i historii alertów – podgląd bieżących ostrzeżeń oraz pełnego archiwum alertów (wszystkich lub dla jednego ula).
+'Po stronie zegara:
+'1. symulacja dnia w pasiece – główny krok dnia: jedzenie, praca robotnic, składanie jaj, dorastanie czerwiu, śmiertelność i aktualizacja mikroklimatu (symulujDzien).
+'2. aktualizacja warunków pogodowych – odczyt pogody na nowy dzień z podpiętej bazy (aktualizujPogode, czyJestBurza).
+'3. generowanie alertu o rojeniu – utworzenie AlertRojenia i przekazanie go pszczelarzowi, gdy nastrojRojenia przekroczy próg ostrzegawczy (sprawdzAlertRojenia → odbierzAlert).
+
+'RELACJE;
+'1. Asocjacja (--) - łączy aktora z czynnością, którą bezpośrednio uruchamia;
+'Pszczelarz → łączy się z: Monitorowaniem stanu ula, Planowaniem przeglądu, Wykonaniem przeglądu oraz Przeglądaniem alertów i historii alertów.
+'Zegar → łączy się wyłącznie z Symulacją dnia w pasiece.
+'2. Zawieranie (<<include>>) - od czynności głównej do obowiązkowego podkroku;
+'Symulacja dnia ..> Aktualizacja warunków pogodowych (UC_Pogoda <.. UC_Symuluj) – każdy dzień symulacji musi zaktualizować pogodę.
+'Wykonanie przeglądu ..> Monitorowanie stanu ula (UC_Wykonaj ..> UC_Sprawdz) – nie da się przeprowadzić przeglądu bez sprawdzenia parametrów ula.
+'3. Rozszerzenie (<<extend>>) - od opcjonalnej akcji do czynności bazowej;
+'Generowanie alertu o rojeniu ..> Symulacja dnia (UC_Symuluj <.. UC_GenerujAlert) – zachodzi tylko wtedy, gdy nastrojRojenia przekroczy próg ostrzegawczy.
+'Dokarmianie ula ..> Monitorowanie stanu ula (UC_Sprawdz <.. UC_Dokarmiaj) – tylko gdy pszczelarz zobaczy niski zapas miodu.
+'Pobieranie i sprzedaż miodu ..> Monitorowanie stanu ula (UC_Sprawdz <.. UC_Sprzedaj) – tylko gdy w ulu nazbierało się dużo miodu.
+'Zapobieganie rojeniu ..> Monitorowanie stanu ula oraz Zapobieganie rojeniu ..> Przeglądanie alertów (UC_Sprawdz <.. UC_Rojenie, UC_Alerty <.. UC_Rojenie) – pszczelarz może podjąć interwencję zarówno po ręcznym sprawdzeniu ula, jak i po otrzymaniu alertu.
 @enduml
