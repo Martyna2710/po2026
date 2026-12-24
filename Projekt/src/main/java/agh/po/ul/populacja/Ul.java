@@ -1,4 +1,4 @@
-package agh.po.Projekt.Ul_i_Populacja;
+package agh.po.ul.populacja;
 
 import java.util.ArrayList;
 //do przechowywania obiektów typu pszczoła tworzymy taką listę, na której wygodnie wykonuje się operacje
