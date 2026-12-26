@@ -1,41 +1,44 @@
 package symulator;
+//pakiet symulator
 import java.util.ArrayList;
 import java.util.List;
+//importy list
+
 public class Samochod extends Thread {
+    //klasa Samochod jako wątek - jedzie po ekranie a my możemy zmieniać pola
     private String model = "Kotek";
     private String nrRejestracyjny = "Korona Kielce";
     private double waga = 1200;
     private boolean wlaczony = false;
     private Pozycja pozycja = new Pozycja(0, 0);
     private volatile Pozycja cel;
+    private Silnik silnik;
+    private SkrzyniaBiegow skrzynia;
+    //pola samochodu z domyślnymi wartościami
     // cel podróży samochodu; słowo volatile sprawia, że wątek auta od razu widzi nowy cel ustawiony przez wątek GUI po kliknięciu myszą;
 
     public void jedzDo(Pozycja nowyCel) {
-        this.cel = nowyCel;
-    }
+        this.cel = nowyCel;}
     // ustawia nowy cel jazdy (np. po kliknięciu na mapę);
 
     @Override
+    //metoda run jest nadpisana - w klasie Thread jest już metoda run(), którą nadpisujemy
     public void run() {
-        double dt = 0.1;
-        while (true) {
-            Pozycja docelowa = cel;
-            if (docelowa != null && !pozycja.rowna(docelowa)) {
-                pozycja.przemiesc(dt, getPredkosc(), docelowa);
-                notifyListeners();
+        double dt = 0.1; //krok czasowy równy 0.1
+        while (true) { //nieskończona pętla
+            Pozycja docelowa = cel; //przypisujemy zmienną cel do zmiennej docelowa
+            if (docelowa != null && !pozycja.rowna(docelowa)) { //jeżeli pozycja docelowa jest wyznaczona i auto nie znajduje sie jeszcze u celu
+                pozycja.przemiesc(dt, getPredkosc(), docelowa); //przesuwam samochód o jeden mały krok w kierunku docelowa, biorąc pod uwage dt i aktualną prędkośc
+                notifyListeners(); //informuje słuchacza, żeby mógł odświeżyć ikonę samochodu
             }
             try {
-                Thread.sleep(100);
+                Thread.sleep(100); //robimy krótką przerwę między krokami, żeby samochód się nie teleportował do celu
             } catch (InterruptedException e) {
-                return;
+                return; //jeżeli np. zamkniemy okno, samochód od razu przerywa działanie
             }
         }
     }
-    // metoda uruchamiana w osobnym wątku w tle: w nieskończonej pętli co 100 ms (dt = 0.1 s) sprawdza, czy jest cel i czy auto jeszcze do niego nie dotarło;
-    // jeśli nie – robi jeden krok (przemiesc) i powiadamia GUI (notifyListeners); po przerwaniu wątku (InterruptedException) bezpiecznie kończy działanie;
 
-    Silnik silnik;
-    SkrzyniaBiegow skrzynia;
 
     public Samochod() {
         this.silnik = new Silnik(6000, 0);
@@ -60,8 +63,7 @@ public class Samochod extends Thread {
         setDaemon(true);
         start();
     }
-    // setDaemon(true) – wątek tła, zamyka się automatycznie po zamknięciu okna (nie blokuje wyłączenia programu);
-    // start() – odpala nowy, osobny wątek (który w tle wykonuje run()); nigdy nie wołamy run() bezpośrednio, bo wtedy poszłoby w głównym wątku i zamroziło okno;
+
     public Samochod(String model, String nrRejestracyjny, double waga, Silnik silnik, SkrzyniaBiegow skrzynia) {
         this.model = model;
         this.nrRejestracyjny = nrRejestracyjny;
@@ -71,13 +73,15 @@ public class Samochod extends Thread {
         setDaemon(true);
         start();
     }
-    // konstruktor dla okna dodawania nowego auta – przyjmuje dane z formularza oraz wybrany silnik i skrzynię biegów, a na końcu uruchamia wątek auta;
+    //konstruktory
+    // setDaemon(true) – mówimy Javie - gdy użytkownik zamknie okno, zabij ten wątek (samochodu) i zamknij program;
+    // start() – po stworzeniu samochodu uruchamia się jego osobny wątek, który zaczyna w tle wykonywać metodę run
+
     public void wlacz() {
         this.wlaczony = true;
         this.silnik.uruchom();
         notifyListeners();
     }
-
 
     public void wylacz() {
         this.wlaczony = false;
@@ -115,7 +119,8 @@ public class Samochod extends Thread {
         this.skrzynia.getSprzeglo().zwolnij();
         notifyListeners();
     }
-    //notifyListeners() - powaidamia obserwatorów że stan samochodu się zmienił;
+    //metody obsługujące samochód
+    //notifyListeners() - powaidamia obserwatorów że stan samochodu się zmienił - hej GUI, zaktualizuj się ;
 
     public String getModel() {
         return model;

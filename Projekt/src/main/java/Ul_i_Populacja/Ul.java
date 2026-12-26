@@ -1,6 +1,7 @@
 package Ul_i_Populacja;
 
 import Srodowisko_i_Zarzadzanie.Swiat;
+import Srodowisko_i_Zarzadzanie.AlertRojenia;
 import java.util.ArrayList;
 //do przechowywania obiektów typu pszczoła tworzymy taką listę, na której wygodnie wykonuje się operacje
 import java.util.List;
