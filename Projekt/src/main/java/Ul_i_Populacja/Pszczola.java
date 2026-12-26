@@ -1,4 +1,4 @@
-package agh.po.ul.populacja;
+package Ul_i_Populacja;
 
 public abstract class Pszczola {
     //klasa abstrakcyjna - sam nie tworzy nowych obiektów, stanowi jedynie baze dla innych kast

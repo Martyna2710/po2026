@@ -1,6 +1,7 @@
-package agh.po.ul.populacja;
+package Ul_i_Populacja;
 
 import java.util.Random;
+import Srodowisko_i_Zarzadzanie.Swiat;
 
 public class Robotnica extends Pszczola{
     private float talent;

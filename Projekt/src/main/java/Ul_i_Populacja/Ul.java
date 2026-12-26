@@ -1,5 +1,6 @@
-package agh.po.ul.populacja;
+package Ul_i_Populacja;
 
+import Srodowisko_i_Zarzadzanie.Swiat;
 import java.util.ArrayList;
 //do przechowywania obiektów typu pszczoła tworzymy taką listę, na której wygodnie wykonuje się operacje
 import java.util.List;
@@ -155,50 +156,50 @@ public class Ul {
         List<Czerw> noweCzerwie = new ArrayList<>();
 
         // 1. KRÓLOWA
-        if (krolowa != null) {
-            krolowa.wiek++;
-            krolowa.jedz(this);
-            if (krolowa.umrzyj(krolowa.wiek, krolowa.sytosc)) {
-                krolowa = null;
-                krolowaUmarla = true;
-            } else {
-                if (krolowa.getCiaze() == 0 && !trutnie.isEmpty()) {  //jeśli królowa nie ma zapłodnionych jajeczek i w ulu są trutnie
-                    krolowa.gody(trutnie.size());}
-                int jaja = krolowa.zlozJaja(krolowa.getCiaze());
-                for (int i = 0; i < jaja && getIloscPszczol() + noweCzerwie.size() < pojemnoscPszczol; i++) {
-                    noweCzerwie.add(new Czerw(ulID));}}}
+        if (krolowa != null) { //jeśli królowa istnieje
+            krolowa.wiek++; //zwiększ wiek o jeden
+            krolowa.jedz(this); //królowa zje ze swojego ula
+            if (krolowa.umrzyj(krolowa.wiek, krolowa.sytosc)) { //jeśli królowa umrze ze starości albo z głodu
+                krolowa = null; //ul nie ma królowej
+                krolowaUmarla = true; //pole królowa umarła zmienia się na true
+            } else { //jeśli królowa żyje
+                if (krolowa.getCiaze() == 0 && !trutnie.isEmpty()) { //jeśli królowa nie ma zapłodnionych jajeczek i w ulu są trutnie
+                    krolowa.gody(trutnie.size());} //królowa zapładnia w sobie jajeczka, uwzględniając liczbę trutni w ulu
+                int jaja = krolowa.zlozJaja(krolowa.getCiaze()); //ile jajeczek złożyła królowa
+                for (int i = 0; i < jaja && getIloscPszczol() + noweCzerwie.size() < pojemnoscPszczol; i++) { //tworzy nowe czerwie, dopóki nie przekroczy liczby złożonych jaj ORAZ w ulu jest miejsce
+                    noweCzerwie.add(new Czerw(ulID));}}} //dodaje nowe czerwie
 
         // 2. ROBOTNICE
-        for (Robotnica r : robotnice) {
-            r.wiek++;
-            r.jedz(this);
-            if (r.umrzyj(r.wiek, r.sytosc)) {
-                robotniceDoUsuniecia.add(r);
-                continue;}
-            r.pracuj(r.getTalent(), swiat, this);}
+        for (Robotnica r : robotnice) { //pętla po każdej robotnicy
+            r.wiek++; //zwiększa wiek
+            r.jedz(this); //robotnica je z tego ula
+            if (r.umrzyj(r.wiek, r.sytosc)) { //jeśli robotnica umarła ze starości albo z głodu
+                robotniceDoUsuniecia.add(r); //dodajemy ją do listy do usunięcia robotnic po pętli
+                continue;} //lecimy dalej po liście robotnic, żeby sprawdzić, czy jeszcze jakaś umarła
+            r.pracuj(r.getTalent(), swiat, this);} //robotnica dostaje talent z gettera, pogodę ze świata i ten ul (this)
 
         // 3. TRUTNIE
-        for (Truten t : trutnie) {
-            t.wiek++;
-            t.jedz(this);
-            if (t.umrzyj(t.wiek, t.sytosc) || t.wygnanie(swiat.getMiesiac(), czerwie.size())) {
-                trutnieDoUsuniecia.add(t);}}
+        for (Truten t : trutnie) { //pętla po wszystkich trutniach
+            t.wiek++; //zwiększa wiek
+            t.jedz(this); //truteń je z tego ula
+            if (t.umrzyj(t.wiek, t.sytosc) || t.wygnanie(swiat.getMiesiac(), czerwie.size())) { //jeśli truteń umarł albo został wygnany na jesień
+                trutnieDoUsuniecia.add(t);}} //dodajemy go do listy do usunięcia po pętli
 
-        // 4. CZERWIE (dorastający czerw znika z czerwie, a dorosła pszczoła trafia do swojej listy)
-        for (Czerw c : czerwie) {
-            c.wiek++;
-            c.jedz(this);
-            if (c.umrzyj(c.wiek, c.sytosc)) {
-                czerwieDoUsuniecia.add(c);
-                continue;}
-            Pszczola dorosla = c.dorosnij(c.isPlec(), c.isMleczko());
-            if (dorosla != null) {
-                czerwieDoUsuniecia.add(c);
-                if (dorosla instanceof Robotnica r) {
+        // 4. CZERWIE
+        for (Czerw c : czerwie) { //pętla po wszystkich czerwiach
+            c.wiek++; //zwiększa wiek
+            c.jedz(this); //czerw je z tego ula
+            if (c.umrzyj(c.wiek, c.sytosc)) { //jeśli czerw umarł
+                czerwieDoUsuniecia.add(c); //dodajemy do usunięcia po pętli
+                continue;} //przechodzimy do kolejnego czerwia
+            Pszczola dorosla = c.dorosnij(c.isPlec(), c.isMleczko()); //sprawdza czy czerw już dorósł (zwraca dorosłą pszczołę albo null)
+            if (dorosla != null) { //jeśli czerw dorósł
+                czerwieDoUsuniecia.add(c); //stary obiekt czerwia idzie do usunięcia
+                if (dorosla instanceof Robotnica r) { //jeśli wyrosła robotnica -> do nowych robotnic
                     noweRobotnice.add(r);
-                } else if (dorosla instanceof Truten t) {
+                } else if (dorosla instanceof Truten t) { //jeśli wyrósł truteń -> do nowych trutni
                     noweTrutnie.add(t);
-                } else if (dorosla instanceof Krolowa k) {
+                } else if (dorosla instanceof Krolowa k) { //jeśli wyrosła królowa -> zostaje królową ula
                     this.krolowa = k;}}}
 
         // AKTUALIZACJA LIST PO PĘTLACH (bez starego zerowania liczników!)
@@ -210,6 +211,7 @@ public class Ul {
 
         czerwie.removeAll(czerwieDoUsuniecia);
         czerwie.addAll(noweCzerwie);
+        //jesteśmy po pętli, możemy dodać i usunąć robaki
 
         //AKTUALIZACJA MONITORINGU ULA
         temperaturaWewnetrzna = 34.0f + (swiat.getTemperatura() - 20.0f) * 0.1f; //ustawia temperature wewnątrz ula na bazowe 34 stopnie, z lekkim wpływem pogody na zwenątrz

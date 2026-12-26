@@ -1,4 +1,4 @@
-package agh.po.ul.populacja;
+package Ul_i_Populacja;
 
 public class Krolowa extends Pszczola{
     private int ciaze;

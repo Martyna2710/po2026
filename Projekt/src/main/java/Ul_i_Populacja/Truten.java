@@ -1,4 +1,4 @@
-package agh.po.ul.populacja;
+package Ul_i_Populacja;
 
 public class Truten extends Pszczola{
     //na tapczanie siedzi leń...

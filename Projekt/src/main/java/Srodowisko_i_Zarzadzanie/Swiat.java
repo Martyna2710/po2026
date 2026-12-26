@@ -195,6 +195,19 @@ public class Swiat {
 
     public short getPubliczna_godzina(){return publiczna_godzina;}
     public double getObecna_temperatura(){return sprawdz_temperature(publiczna_godzina);}
+
+    //Martyna - gettery
+    public float getTemperatura() {
+        return (float) getObecna_temperatura();}
+    //zwraca aktualną temperaturę , rzutowaną z double na float dla Ul i Robotnica
+
+    public boolean czyJestBurza() {
+        return opad > 10.0;}
+    //zwraca true, jeśli opady przekraczają 10 (burza), inaczej false
+
+    public short getMiesiac() {
+        return (short) kalendarz((short) (dni_w_grze + 1)).miesiac().getNumer();}
+    //wyznacza numer aktualnego miesiąca (1-12) z dni_w_grze (+1, bo licznik startuje od 0) i rzutuje na short
 }
 
 
