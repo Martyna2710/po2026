@@ -1,0 +1,72 @@
+@startuml
+hide footbox
+
+actor "Pszczelarz (Użytkownik)" as User
+participant ": Interfejs użytkownika" as UI
+participant ": Swiat" as Swiat
+participant ": Pszczelarz" as Pszczelarz
+participant ": Ul" as Ul
+
+activate User
+
+User -> UI : 1: Sprawdź stan ula (ulID)
+activate UI
+
+UI -> Swiat : 1.1: pobierzUl(ulID)
+activate Swiat
+Swiat --> UI : 1.2: ul
+deactivate Swiat
+
+UI -> Pszczelarz : 1.3: sprawdzUl(ul)
+activate Pszczelarz
+
+Pszczelarz -> Ul : 1.4: getZapasMiodu()
+activate Ul
+Ul --> Pszczelarz : 1.5: zapasMiodu
+deactivate Ul
+
+Pszczelarz -> Ul : 1.6: getTemperaturaWewnetrzna()
+activate Ul
+Ul --> Pszczelarz : 1.7: temperaturaWewnetrzna
+deactivate Ul
+
+Pszczelarz -> Ul : 1.8: getWilgotnosc()
+activate Ul
+Ul --> Pszczelarz : 1.9: wilgotnosc
+deactivate Ul
+
+Pszczelarz -> Ul : 1.10: getHalas()
+activate Ul
+Ul --> Pszczelarz : 1.11: halas
+deactivate Ul
+
+Pszczelarz -> Ul : 1.12: getNastrojRojenia()
+activate Ul
+Ul --> Pszczelarz : 1.13: nastrojRojenia
+deactivate Ul
+
+Pszczelarz --> UI : 1.14: dane stanu ula
+deactivate Pszczelarz
+
+UI -> UI : 1.15: Wyświetl stan ula
+
+User -> UI : 2: Dokarm ul (ul, ilosc)
+UI -> Pszczelarz : 2.1: dokarmiaj(ul, ilosc)
+activate Pszczelarz
+
+Pszczelarz -> Pszczelarz : 2.2: odejmij koszt z pieniadze
+Pszczelarz -> Ul : 2.3: podajSyrop(ilosc)
+activate Ul
+deactivate Ul
+
+Pszczelarz --> UI : 2.4: potwierdzenie dokarmienia
+deactivate Pszczelarz
+
+deactivate UI
+deactivate User
+@enduml
+
+
+
+
+
