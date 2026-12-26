@@ -47,6 +47,18 @@ public class Ul {
 
     }
 
+    public void dodajPszczolyStartowe(int ileRobotnic, int ileTrutni, int ileCzerwi) {
+        // pszczelarz podaje początkową liczbę pszczół każdej kasty (królową utworzył już konstruktor)
+        for (int i = 0; i < ileRobotnic && getIloscPszczol() < pojemnoscPszczol; i++) {
+            robotnice.add(new Robotnica(ulID));} // dodaje robotnice, pilnując limitu pojemności ula
+
+        for (int i = 0; i < ileTrutni && getIloscPszczol() < pojemnoscPszczol; i++) {
+            trutnie.add(new Truten(ulID));} // dodaje trutnie, pilnując limitu pojemności ula
+
+        for (int i = 0; i < ileCzerwi && getIloscPszczol() < pojemnoscPszczol; i++) {
+            czerwie.add(new Czerw(ulID));} // dodaje czerwie, pilnując limitu pojemności ula
+    }
+
     public float getHalas() {
         return halas;}
 

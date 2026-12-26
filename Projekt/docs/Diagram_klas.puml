@@ -151,12 +151,11 @@ package "Ul i Populacja" {
         'aktualna ilość zgromadzonego pokarmu (miodu i syropu)
         - nastrojRojenia: float
         'poziom napięcia w kolonii; gdy urośnie za bardzo generuje alert, a potem prowadzi do wyrojenia
-        - iloscRobotnic: int
-        - iloscTrutni: int
-        - iloscCzerw: int
-        'bieżące liczniki poszczególnych grup owadów
-        - pszczoly: List<Pszczola>
-        'lista wszystkich żywych obiektów Pszczola mieszkających w ulu
+        - krolowa: Krolowa
+        - robotnice: List<Robotnica>
+        - trutnie: List<Truten>
+        - czerwie: List<Czerw>
+        'jedno pole na królową i osobne listy dla każdej kasty (liczebność bierzemy z .size())
         + zamagazynujMiod(ilosc: int)
         'dokłada miód przyniesiony przez robotnice do zapasMiodu (nie przekraczając pojemnoscMiodu)
         + rojenie(nastrojRojenia: float)
@@ -170,6 +169,13 @@ package "Ul i Populacja" {
         'metoda dla pszczelarza (pobieranie miodu); odejmuje podaną ilość z zapasMiodu (nie schodząc poniżej 0) i zwraca, ile miodu udało się pobrać
         + obnizNastrojRojenia()
         'metoda dla Pszczelarz (zapobiegajRojowi); zmniejsza nastrojRojenia, aby powstrzymać wyrojenie)
+                + dodajPszczolyStartowe(ileRobotnic: int, ileTrutni: int, ileCzerwi: int)
+                'pozwala pszczelarzowi dodać początkową liczbę robotnic, trutni i czerwi
+                + getIloscRobotnic(): int
+                + getIloscTrutni(): int
+                + getIloscCzerw(): int
+                + getIloscPszczol(): int
+                'gettery zwracające bieżącą liczbę pszczół na podstawie .size() list i królowej
         + elekcja()
         'wywoływana po stracie królowej; losuje młody Czerw (poniżej 3 dni) i włącza mu mleczko (ustawMleczko()), żeby wyrósł na nową królową
         + sprawdzAlertRojenia(dzien: short, miesiac: short): AlertRojenia
@@ -205,6 +211,10 @@ package "Ul i Populacja" {
         'gdy czer osiągnie odpowiedni wiek, zwraca nowy obiekt dorosłej kasty
         + ustawMleczko()
         'wywoływane przez Ul.elekcja(); przestawia mleczko na true
+        + isPlec(): boolean
+        + isMleczko(): boolean
+        'gettery zwracające płeć i informację, czy czerw dostaje mleczko (używane w Ul.symulujDzien)
+
     }
 
     class Robotnica extends Pszczola {
@@ -214,6 +224,8 @@ package "Ul i Populacja" {
         + pracuj(talent: float, pogoda: Swiat, ul: Ul)
         'sprawdza pogodę ze Swiat (w burzę lub chłód nie lata), a przy dobrych warunkach zbiera miód proporcjonalnie
         ' do talent i przekazuje fo do ula przez ul.zamagazynujMiod(...)
+        + getTalent(): float
+        'getter zwracający talent robotnicy (używany w Ul.symulujDzien)
     }
 
     class Krolowa extends Pszczola {
@@ -224,6 +236,10 @@ package "Ul i Populacja" {
         'lot godowy; uzupełnia pole ciaze w zależności od liczby dostępnych trutni
         + zlozJaja(ciaze: int): int
         'zużywa część ciaze i zwraca liczbę złożonych jaj, na podstawie której Ul tworzy nowe obiekty Czerw
+        + umrzyj(wiek: short, sytosc: float): boolean
+        'nadpisana metoda z Pszczola - królowa żyje dłużej (do 1000 dni)
+        + getCiaze(): int
+        'getter zwracający aktualny zapas ciaze (używany w Ul.symulujDzien)
     }
 
     class Truten extends Pszczola {
@@ -244,8 +260,11 @@ Pszczelarz "1" o-- "wiele" AlertRojenia : odbiera >
 'pszczelarz przechowuje odebrane alerty w historiaAlertow, ale nie on je tworzy (powstają w Ul)
 Pszczelarz ..> Ul : opiekuje się >
 'pszczelarz nie trzyma uli na stałe jako pola; dostaje konkretny Ul tylko na chwilę jako parametr metod (sprawdzUl, dokarmiaj, zapobiegajRojowi, sprzedajMiod)
-Ul "1" o-- "wiele" Pszczola : zamieszkuje <
-'ul zawiera kolekcję pszczoly, ale owady są niezależnymi bytami (mogą się rodzić, umierać albo odlecieć podczas rojenia bez niszczenia ula)
+Ul "1" o-- "0..1" Krolowa : posiada >
+Ul "1" o-- "wiele" Robotnica : zamieszkuje <
+Ul "1" o-- "wiele" Truten : zamieszkuje <
+Ul "1" o-- "wiele" Czerw : zamieszkuje <
+'ul przechowuje osobno królową (0 lub 1) oraz listy robotnic, trutni i czerwi
 Ul ..> AlertRojenia : generuje >
 'ul nie magazynuje alertów u siebie; w sprawdzAlertRojenia(...) tylko tworzy obiekt AlertRojenia i oddaje go dalej
 Krolowa ..> Czerw : składa >
