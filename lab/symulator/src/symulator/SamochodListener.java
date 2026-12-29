@@ -1,7 +1,7 @@
 package symulator;
 
 public interface SamochodListener {
+    //interfejs - umowa
     void update();
+    //umowa - jeśi chcesz dostawać powiadomienia o zmianach w klasie Samochod to musisz mieć metodę update
 }
-//interfejs wzorcra Obserwator (kontakt) - każda klasa, która chce dostawać powiadomienia
-//o zmianach w samochodzie (np. GUI) , musi mieć zaimplementowną metodę update();

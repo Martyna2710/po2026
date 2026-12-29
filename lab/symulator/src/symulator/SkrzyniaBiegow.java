@@ -1,6 +1,7 @@
 package symulator;
 
 public class SkrzyniaBiegow extends Komponent {
+    //klasa dziedzicząca po komponent
     int aktualnyBieg;
     int iloscBiegow;
     Sprzeglo sprzeglo;
@@ -11,6 +12,7 @@ public class SkrzyniaBiegow extends Komponent {
         this.iloscBiegow = 0;
         this.sprzeglo = new Sprzeglo();
     }
+    //domyślny konstruktor
 
     public SkrzyniaBiegow(int aktualnyBieg, int iloscBiegow) {
         super();
@@ -18,6 +20,8 @@ public class SkrzyniaBiegow extends Komponent {
         this.iloscBiegow = iloscBiegow;
         this.sprzeglo = new Sprzeglo();
     }
+    //wywołuje domyślny konstruktor klasy Komponent, tworzymy własne domyślne sprzęgło za pomocą konstruktora w klasie Sprzeglo
+    //własna ilość biegów i aktualny bieg
 
     public SkrzyniaBiegow(int aktualnyBieg, int iloscBiegow, Sprzeglo sprzeglo) {
         super();
@@ -25,6 +29,8 @@ public class SkrzyniaBiegow extends Komponent {
         this.iloscBiegow = iloscBiegow;
         this.sprzeglo = sprzeglo;
     }
+    //własna ilość biegów i aktualny bieg, wywołuje domyślny konstruktor w klasie Komponent
+    //nie tworzy nowego sprzęgła, przypisuje fo pola gotowy obiekt przekazany z zewnątrz
 
     public SkrzyniaBiegow(String producent, String model, String nazwa, int waga, int cena, int aktualnyBieg, int iloscBiegow, Sprzeglo sprzeglo) {
         super(producent, model, nazwa, waga, cena);
@@ -32,6 +38,7 @@ public class SkrzyniaBiegow extends Komponent {
         this.iloscBiegow = iloscBiegow;
         this.sprzeglo = sprzeglo;
     }
+    //pełen konstruktor, w klasie Komponent wywouje 2 konstruktor
 
 
     public void zwiekszBieg() {
@@ -57,6 +64,7 @@ public class SkrzyniaBiegow extends Komponent {
             this.aktualnyBieg = 0;
         }
     }
+    //metody obsługujące skrzynię biegów
 
     public int getPrzelozenie() {
         return this.aktualnyBieg;
@@ -66,7 +74,4 @@ public class SkrzyniaBiegow extends Komponent {
         return this.sprzeglo;
     }
 }
- //dziedziczy po komponent i posiada obiekt sprzeglo; pola i 4 konstruktory - przechowują
-// obecny bieg, liczbę biegów i sprzęgło, 4 sposoby tworzenia: domyślny, z samymi biegami, własny obiekt sprzeglo i pełen zestaw
-// parametrów przekazany (super()) z klasy nadrzędnej komponent; zmiana biegów - o jeden jednocześnie, o ile sprzęgło jest wciśnięte (jeśli nie
-//to wyjątek); biegJalowy() usatwia bieg na 0 bez sprzęgła (potrzebne przy wyłączaniu samochodu); gettery zwracają na zewnątrz przełożenie biegu oraz obiekt sprzeglo;
+//gettery - zwaracają aktualny bieg i obiekt Sprzeglo

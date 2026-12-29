@@ -1,11 +1,13 @@
 package symulator;
 
 public abstract class Komponent {
+    //klasa abstrakcyjna - baza dla wszystkich innych części samochodu
     String producent;
     String model;
     String nazwa;
     int waga;
     int cena;
+    //pola, które dziedziczą wszystkie inne klasy podrzędne
     public Komponent(String producent, String model, String nazwa, int waga, int cena) {
         this.producent = producent;
         this.model = model;
@@ -13,6 +15,7 @@ public abstract class Komponent {
         this.waga=waga;
         this.cena=cena;
     }
+    //konstruktor w którym definiujemy wszystko
     public Komponent() {
         this.producent = "";
         this.model = "";
@@ -20,6 +23,7 @@ public abstract class Komponent {
         this.waga=0;
         this.cena=0;
     }
+    //konstruktor domyślny - czysta karta
     public String getProducent(){
         return producent;
     }
@@ -35,9 +39,6 @@ public abstract class Komponent {
     public int getCena(){
         return cena;
     }
+    //gettery dla innych klas
 }
-
-//wspólna, abstrakcyjna klasa bazowa dla wszystkich częsci auta; można po niej tylko dziedziczyć;
-//2 konstruktory, przyjmujący argumenty i domyślny; pola producent, model, nazwa, itp. to cechy
-//dziedziczone przez wszystkie elementy samochodu; gettery pozwalają odczytać dane z zewnątrz;
 

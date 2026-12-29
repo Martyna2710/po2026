@@ -18,7 +18,8 @@ public class Samochod extends Thread {
     // cel podróży samochodu; słowo volatile sprawia, że wątek auta od razu widzi nowy cel ustawiony przez wątek GUI po kliknięciu myszą;
 
     public void jedzDo(Pozycja nowyCel) {
-        this.cel = nowyCel;}
+        this.cel = nowyCel;
+    }
     // ustawia nowy cel jazdy (np. po kliknięciu na mapę);
 
     @Override
@@ -120,7 +121,7 @@ public class Samochod extends Thread {
         notifyListeners();
     }
     //metody obsługujące samochód
-    //notifyListeners() - powaidamia obserwatorów że stan samochodu się zmienił - hej GUI, zaktualizuj się ;
+    //notifyListeners() - powaidamia obserwatorów że stan samochodu się zmienił - hej GUI, zaktualizuj się;
 
     public String getModel() {
         return model;
@@ -153,6 +154,7 @@ public class Samochod extends Thread {
     public Sprzeglo getSprzeglo() {
         return skrzynia.getSprzeglo();
     }
+    //gettery - zwracają informacje na temat prywatnych pól klasy Samochod na zewnątrz (do wykorzyatania przez inne klasy np. z innego pakietu)
 
     public double getPredkosc() {
         if (skrzynia.getSprzeglo().getStanSprzegla()) return 0;
@@ -160,37 +162,35 @@ public class Samochod extends Thread {
         double wspolczynnik = 0.015;
         return wspolczynnik * silnik.getObroty() * skrzynia.getPrzelozenie();
     }
+    //getter, wyliczający prędkość auta na bieżąco, kiedy ktoś (np. GUI) o nią zapyta
+
 
     @Override
     public String toString() {
         return model + " (" + nrRejestracyjny + ")";
     }
-
-//klasa łącząca wszystkie części w jedną całość; pola przechowują podstawowe dane o aucie oraz jego składowe: pozycja, silnik i skrzynia;
-//3 konstruktory to 3 sposoby tworzenia auta: bezargumentowy to domyślny, z gotowymi obiektami pozwala samemu włożyć własne elementy, z danymi auta ustawia podstawowe
-//parametry silnika i skrzyni, pozwalając na własny wybór modelu numeru rejestracyjnego itp.;
-//sterowanie samochodem: wlacz()/wylacz() uruchamia/zatrzymuje silnik, przy wyłączeniu wrzuca bieg na jałowy; zwiekszBieg()/zmniejszBieg() wywołuje zmiane
-//biegu w skrzyni i przepuszcza dalej wyjątek, jeśli zmiana się nie uda; dodajGazu()/ujmijGazu() zmienia obroty silnika o 500; wcisnijSprzeglo()/zwolnijSprzeglo() sięga do
-//sprzegła przez skrzynie i je wciska/zwalnia; getter udostępniają na zewnątrz stan auta; toString() zwraca czytelny tekst model(nr rejestracyjny), żeby był ładnie widoczny w interfejsie graficznym;
+    //java ma już swoją defaultową metodę toString(), musimy ją nadpisać
+    //zwraca wszystkie wybrane pola jako jeden tekst
 
     private final List<SamochodListener> listeners = new ArrayList<>();
+    //tworzy pustą listę słuchaczy
 
     public void addListener(SamochodListener l) {
         listeners.add(l);
     }
+    //dodajemy słuchaczy do listy
 
     public void removeListener(SamochodListener l) {
         listeners.remove(l);
     }
+    //wywalamy słuchaczy z listy
 
     private void notifyListeners() {
+        //tworzymy metodę, którą wywoływaliśmy na koniec funkcji obsługujących samochów (np. dodajGazu())
         for (SamochodListener l : listeners) {
             l.update();
+            //dla każdego słuchacza l z listy listeners wywołaj metodę update() - metoda bierze aktualne dane z samochodu i odświeża ekran
         }
     }
 }
-//lista słuchaczy (obserwatorów) zapisanych na zmiany stanu tego samochodu;
-//addListener/removeListener pozwalają zapisać lub wypisać obserwatora (np. przy zmianie auta w ComboBox);
-//notifyListeners() przechodzi po liście i woła update() u każdego słuchacza, żeby GUI samo się odświeżyło
-//(dzięki temu model nie musi nic wiedzieć o JavaFX);
 
