@@ -8,7 +8,8 @@
       fx:controller="agh.po.symulatorgui.DodajSamochodController"
       xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml">
-    <!-- główny kontener VBox układa elementy pionowo; fx:controller łączy ten formularz z klasą DodajSamochodController -->
+    <!-- główny szkielet okienka (VBox układa elementy pionowo) o szerokości 340 px z różowym tłem i marginesem;
+    fx:controller łączy ten widok z klasą DodajSamochodController, dzięki czemu działają fx:id i onAction -->
 
     <Label text="Dodaj nowy samochód"
            style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #6b0036;"/>
@@ -29,8 +30,8 @@
         <Label text="Liczba biegów:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
         <ComboBox fx:id="gearsComboBox" prefWidth="180" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
     </GridPane>
-    <!-- GridPane równo układa formularz w 2 kolumnach (etykieta po lewej, pole do wpisania lub rozwijana lista po prawej);
-    silnik i liczbę biegów wybieramy z ComboBox zamiast wpisywać ręcznie -->
+    <!-- nagłówek formularza oraz tabelka (GridPane): po lewej napisy, po prawej pola do wpisania danych (promptText to szara podpowiedź, text="1200" to domyślna waga)
+    i dwie listy wyboru (silnik, liczba biegów), podpięte przez fx:id do DodajSamochodController -->
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"

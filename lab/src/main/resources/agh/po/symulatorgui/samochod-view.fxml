@@ -3,13 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<!--importuje klocki: kontrolki, obrazki i kontenery układu-->
 
 <BorderPane prefWidth="900" prefHeight="720"
-            fx:controller="agh.po.symulatorgui.SamochodController"
-            xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml">
-    <!--importuje klocki: kontrolki, obrazki i kontenery układu; tworzy główny szkielet okna, podzielony
-    na 3 częsci: góra, lewo, środek; łączy ten plik z klasą kontrolera - dzięki temu działają fx:id i onAction-->
+           fx:controller="agh.po.symulatorgui.SamochodController"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml">
+    <!-- tworzy główny szkielet okna (BorderPane), podzielony na 3 części: góra, lewo, środek; łączy ten plik z klasą SamochodController – dzięki temu działają fx:id i onAction -->
     <top>
         <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10; -fx-background-color: #ff99cc;">
             <Label text="Samochód:" style="-fx-text-fill: #6b0036; -fx-font-weight: bold;"/>
@@ -18,81 +18,84 @@
             <Button fx:id="deleteCarButton" text="Usuń" onAction="#onDeleteCarButton" style="-fx-base: #ff77bc;"/>
         </HBox>
     </top>
-    <!--HBox układa elementy poziomo obok siebie - napis "Samochód", rozwijaną listę samochodów (carComboBox)
-    i przyciski Dodaj nowy i Usuń; style odpowiada za kolor tła, marginesy, kolor tekstu;-->
-    <left>
-        <VBox spacing="8" prefWidth="280" style="-fx-padding: 10; -fx-background-color: #ffe6f2;">
+    <!-- górny pasek (top): HBox układa elementy poziomo obok siebie – napis "Samochód", rozwijaną listę (carComboBox) oraz przyciski Dodaj nowy i Usuń;
+       fx:id łączy te elementy z polami @FXML o tej samej nazwie w SamochodController, a onAction="#..." podpina metody uruchamiane po kliknięciu;
+       style odpowiada za kolory, czcionkę i odstępy-->
+       <left>
+           <VBox spacing="8" prefWidth="280" style="-fx-padding: 10; -fx-background-color: #ffe6f2;">
 
-            <TitledPane text="Samochód" style="-fx-base: #ffaad4;">
-                <VBox spacing="8">
-                    <GridPane hgap="8" vgap="6">
-                        <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <TextField fx:id="modelTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+               <TitledPane text="Samochód" style="-fx-base: #ffaad4;">
+                   <VBox spacing="8">
+                       <GridPane hgap="8" vgap="6">
+                           <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                           <TextField fx:id="modelTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-                        <Label text="Nr rej.:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <TextField fx:id="regNumberTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                           <Label text="Nr rej.:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                           <TextField fx:id="regNumberTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-                        <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <TextField fx:id="weightTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                           <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                           <TextField fx:id="weightTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-                        <Label text="Prędkość:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                        <TextField fx:id="speedTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                           <Label text="Prędkość:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                           <TextField fx:id="speedTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
-                        <Label text="Włączony:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                        <TextField fx:id="statusTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                    </GridPane>
-                    <HBox spacing="8">
-                        <Button fx:id="startButton" text="Włącz" onAction="#onStartButton" style="-fx-base: #ff2e93; -fx-text-fill: white;"/>
-                        <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton" style="-fx-base: #ff85c0;"/>
-                    </HBox>
-                </VBox>
-            </TitledPane>
+                           <Label text="Włączony:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                           <TextField fx:id="statusTextField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                       </GridPane>
+                       <HBox spacing="8">
+                           <Button fx:id="startButton" text="Włącz" onAction="#onStartButton" style="-fx-base: #ff2e93; -fx-text-fill: white;"/>
+                           <Button fx:id="stopButton" text="Wyłącz" onAction="#onStopButton" style="-fx-base: #ff85c0;"/>
+                       </HBox>
+                   </VBox>
+               </TitledPane>
+               <!--lewa część okna: VBox układa sekcje jedna pod drugą; TitledPane to zwijana ramka "Samochód";
+                GridPane to tabelka z napisami po lewej i polami tylko do podglądu (editable="false") po prawej;
+                HBox na dole układa przyciski Włącz i Wyłącz obok siebie -->
 
-            <TitledPane text="Silnik" style="-fx-base: #f79ac0;">
-                <VBox spacing="8">
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Obroty:"/>
-                        <TextField fx:id="rpmTextField" editable="false"/>
-                    </HBox>
-                    <HBox spacing="8">
-                        <Button fx:id="addGasButton" text="Dodaj gazu" onAction="#onAddGasButton" style="-fx-base: #e60073; -fx-text-fill: white;"/>
-                        <Button fx:id="reduceGasButton" text="Ujmij gazu" onAction="#onReduceGasButton" style="-fx-base: #ff80b3;"/>
-                    </HBox>
-                </VBox>
-            </TitledPane>
+               <TitledPane text="Silnik" style="-fx-base: #f79ac0;">
+                   <VBox spacing="8">
+                       <HBox spacing="8" alignment="CENTER_LEFT">
+                           <Label text="Obroty:"/>
+                           <TextField fx:id="rpmTextField" editable="false"/>
+                       </HBox>
+                       <HBox spacing="8">
+                           <Button fx:id="addGasButton" text="Dodaj gazu" onAction="#onAddGasButton" style="-fx-base: #e60073; -fx-text-fill: white;"/>
+                           <Button fx:id="reduceGasButton" text="Ujmij gazu" onAction="#onReduceGasButton" style="-fx-base: #ff80b3;"/>
+                       </HBox>
+                   </VBox>
+               </TitledPane>
+               <!-- zwijana sekcja "Silnik": VBox układa dwa rzędy pod sobą – u góry napis "Obroty:" z polem tylko do podglądu (rpmTextField), a na dole przyciski Dodaj gazu i Ujmij gazu obok siebie -->
 
-            <TitledPane text="Skrzynia biegów" style="-fx-base: #f4b3e6;">
-                <VBox spacing="8">
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Bieg:"/>
-                        <TextField fx:id="gearTextField" editable="false"/>
-                    </HBox>
-                    <HBox spacing="8">
-                        <Button fx:id="gearUpButton" text="Bieg w górę" onAction="#onGearUpButton" style="-fx-base: #d946ef; -fx-text-fill: white;"/>
-                        <Button fx:id="gearDownButton" text="Bieg w dół" onAction="#onGearDownButton" style="-fx-base: #f094e8;"/>
-                    </HBox>
-                </VBox>
-            </TitledPane>
+               <TitledPane text="Skrzynia biegów" style="-fx-base: #f4b3e6;">
+                   <VBox spacing="8">
+                       <HBox spacing="8" alignment="CENTER_LEFT">
+                           <Label text="Bieg:"/>
+                           <TextField fx:id="gearTextField" editable="false"/>
+                       </HBox>
+                       <HBox spacing="8">
+                           <Button fx:id="gearUpButton" text="Bieg w górę" onAction="#onGearUpButton" style="-fx-base: #d946ef; -fx-text-fill: white;"/>
+                           <Button fx:id="gearDownButton" text="Bieg w dół" onAction="#onGearDownButton" style="-fx-base: #f094e8;"/>
+                       </HBox>
+                   </VBox>
+               </TitledPane>
+               <!-- zwijana sekcja "Skrzynia biegów": u góry napis "Bieg:" z polem tylko do podglądu (gearTextField), a pod spodem obok siebie przyciski Bieg w górę i Bieg w dół (onAction) -->
 
-            <TitledPane text="Sprzęgło" style="-fx-base: #ffb3c6;">
-                <VBox spacing="8">
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Stan:"/>
-                        <TextField fx:id="clutchStateTextField" editable="false"/>
-                    </HBox>
-                    <HBox spacing="8">
-                        <Button fx:id="pressClutchButton" text="Wciśnij" onAction="#onPressClutchButton" style="-fx-base: #ff4d79; -fx-text-fill: white;"/>
-                        <Button fx:id="releaseClutchButton" text="Zwolnij" onAction="#onReleaseClutchButton" style="-fx-base: #ff99b3;"/>
-                    </HBox>
-                </VBox>
-            </TitledPane>
+               <TitledPane text="Sprzęgło" style="-fx-base: #ffb3c6;">
+                   <VBox spacing="8">
+                       <HBox spacing="8" alignment="CENTER_LEFT">
+                           <Label text="Stan:"/>
+                           <TextField fx:id="clutchStateTextField" editable="false"/>
+                       </HBox>
+                       <HBox spacing="8">
+                           <Button fx:id="pressClutchButton" text="Wciśnij" onAction="#onPressClutchButton" style="-fx-base: #ff4d79; -fx-text-fill: white;"/>
+                           <Button fx:id="releaseClutchButton" text="Zwolnij" onAction="#onReleaseClutchButton" style="-fx-base: #ff99b3;"/>
+                       </HBox>
+                   </VBox>
+               </TitledPane>
+               <!-- zwijana sekcja "Sprzęgło": u góry napis "Stan:" z polem tylko do podglądu (clutchStateTextField), a pod spodem obok siebie przyciski Wciśnij i Zwolnij (onAction) -->
 
-        </VBox>
-    </left>
-    <!--VBox układa pionowo 4 zwijane panele TitledPane (po jednym dla Samochodu, Silnika, Skrzyni biegów i Sprzęgła);
-    w środku każdego panelu są: etykiety i pola tekstowe (ustawione tak, żeby użytkownik nie mógł ich edytować, wyświetlają tylko aktualne dane);
-    w sekcji Samochód użyto GridPane, żeby kolumny były wyrównane; przyciski (Button) ułożone w HBox, gdzie każdy ma onAction="#..." podpięte pod odpowiednią
-    metodę w SamochodController-->
+           </VBox>
+       </left>
     <center>
         <Pane fx:id="mapPane"
               style="-fx-background-color:

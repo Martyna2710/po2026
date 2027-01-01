@@ -1,12 +1,13 @@
 package agh.po.symulatorgui;
 
-import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
-import javafx.stage.Stage;
-import symulator.RodzajSilnika;
+import javafx.fxml.FXML; //łączy pola i metody z plikiem fxml
+import javafx.scene.control.Alert; //okienko z błędami
+import javafx.scene.control.Button; //przyciski
+import javafx.scene.control.ComboBox; //rozwijana lista
+import javafx.scene.control.TextField; //pole tekstowe
+import javafx.stage.Stage; //ramka małego okna
+import symulator.RodzajSilnika; //enum
+//klasy potrzebne do złożenia nowego samochodu
 import symulator.Samochod;
 import symulator.Silnik;
 import symulator.SkrzyniaBiegow;
@@ -20,14 +21,15 @@ public class DodajSamochodController {
     @FXML private ComboBox<Integer> gearsComboBox;
     @FXML private Button confirmButton;
     @FXML private Button cancelButton;
-    // uchwyty do pól i przycisków z dodaj-samochod-view.fxml (wstrzykiwane przez JavaFX);
+    //kontorlki dla przycisków, list itp. w oknie graficznym
 
     private SamochodController mainController;
+    //przechowuje referencję (kontkat) do głównego okna SamochodController
 
     public void setMainController(SamochodController mainController) {
         this.mainController = mainController;
     }
-    // zapisuje referencję do głównego kontrolera, żeby po kliknięciu "Dodaj" móc przekazać mu nowy samochód;
+    //setter – główne okno przekazuje tu samo siebie przy otwieraniu tego formularza, żeby można było później wywołać jego metody (np. dodajSamochod i czyIstniejeRejestracja)
 
     @FXML
     public void initialize() {
@@ -37,53 +39,46 @@ public class DodajSamochodController {
         gearsComboBox.getItems().addAll(5, 6);
         gearsComboBox.getSelectionModel().selectFirst();
     }
-    // przy otwarciu okna wypełnia listy rozwijane gotowymi silnikami (z enuma) i liczbą biegów oraz zaznacza pierwsze pozycje;
+    // wywoływana automatycznie przy otwarciu okienka – wypełnia listy wyboru silników (wszystkie pozycje z enuma RodzajSilnika) i liczby biegów (5 lub 6) oraz zaznacza domyślne pierwsze opcje
 
     @FXML
     private void onConfirmButton() {
+        //obsługa przycisku "Dodaj" – sprawdza, czy wpisane dane są poprawne, tworzy nowe auto i oddaje je głównemu oknu
         String model = modelTextField.getText().trim();
-        if (model.isEmpty()) {
+        //pobiera wpisany tekst i ucina spacje na początku/końcu
+        if (model.isEmpty()) { //jeśli puste – błąd i kończymy
             pokazBlad("Podaj model samochodu.");
-            return;
-        }
-
+            return;}
         String rejestracja = registrationTextField.getText().trim();
         if (rejestracja.isEmpty()) {
             pokazBlad("Podaj numer rejestracyjny.");
-            return;
-        }
-        if (mainController.czyIstniejeRejestracja(rejestracja)) {
+            return;}
+        if (mainController.czyIstniejeRejestracja(rejestracja)) { //pyta główne okno, czy taki numer już jest na liście
             pokazBlad("Samochód o takim numerze rejestracyjnym już istnieje!");
-            return;
-        }
-
+            return;}
         double waga;
         try {
-            waga = Double.parseDouble(weightTextField.getText().trim());
+            waga = Double.parseDouble(weightTextField.getText().trim()); //zamienia wpisany tekst na liczbę
             if (waga <= 0) {
                 pokazBlad("Waga musi być większa od zera.");
-                return;
-            }
+                return;}
         } catch (NumberFormatException e) {
-            pokazBlad("Waga musi być poprawną liczbą (np. 1200).");
-            return;
-        }
+            pokazBlad("Waga musi być poprawną liczbą (np. 1200)."); //jeśli ktoś wpisał litery zamiast liczby, łapiemy błąd i pokazujemy okienko
+            return;}
 
-        Silnik silnik = engineComboBox.getValue().utworz();
-        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(0, gearsComboBox.getValue());
-        Samochod nowy = new Samochod(model, rejestracja, waga, silnik, skrzynia);
+        Silnik silnik = engineComboBox.getValue().utworz(); //tworzy nowy silnik z wybranej opcji na liście
+        SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(0, gearsComboBox.getValue()); //tworzy skrzynię na luzie z wybraną liczbą biegów
+        Samochod nowy = new Samochod(model, rejestracja, waga, silnik, skrzynia); //składa cały samochód w całość
 
-        mainController.dodajSamochod(nowy);
-        ((Stage) confirmButton.getScene().getWindow()).close();
+        mainController.dodajSamochod(nowy); //oddaje gotowe auto głównemu oknu
+        ((Stage) confirmButton.getScene().getWindow()).close(); //zamyka to małe okienko
     }
-    // waliduje dane z formularza (puste pola, duplikat rejestracji, poprawna liczba w wadze przez try/catch);
-    // tworzy nowy obiekt Silnik (utworz()), SkrzyniaBiegow i Samochod, przekazuje auto do głównego kontrolera i zamyka to okno;
 
     @FXML
     private void onCancelButton() {
         ((Stage) cancelButton.getScene().getWindow()).close();
     }
-    // zamyka okno dodawania bez zapisywania;
+    //obsługa przycisku "Anuluj" – zamyka to małe okienko bez dodawania samochodu
 
     private void pokazBlad(String wiadomosc) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -92,5 +87,5 @@ public class DodajSamochodController {
         alert.setContentText(wiadomosc);
         alert.showAndWait();
     }
-    // wyświetla okienko z komunikatem błędu walidacji;
+    //wyświetla okienko z treścią błędu
 }
